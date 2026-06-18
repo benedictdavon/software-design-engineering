@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.0 - 2026-06-18
+
+Depth-preservation update for the public portfolio repo.
+
+### Added
+
+- Explicit reference-loading rules in `SKILL.md`.
+- `references/deep-design-heuristics.md` for abstraction, interface, information-hiding, and change-amplification decisions.
+- Trigger and output eval coverage for deep provider-boundary design.
+
+### Changed
+
+- Updated README and docs to explain how split references preserve skill depth.
+- Updated local validator to require the deep-design reference.
+
 ## 1.0.0 - 2026-06-18
 
 Initial public portfolio-ready release.

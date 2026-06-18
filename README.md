@@ -117,6 +117,7 @@ software-design-engineering/
 |   |-- code-review-rubric.md
 |   |-- debugging-protocol.md
 |   |-- final-reporting.md
+|   |-- deep-design-heuristics.md
 |   |-- refactoring-protocol.md
 |   `-- testing-strategy.md
 `-- scripts/
@@ -128,12 +129,14 @@ software-design-engineering/
 
 The original skill was condensed and split for public use:
 
-- The main `SKILL.md` now contains the activation scope and core workflow only.
+- The main `SKILL.md` now contains the activation scope, explicit reference-routing rules, and core workflow only.
 - Long reference material was split into smaller topic files.
+- A compact `deep-design-heuristics.md` reference preserves deeper design judgment without bloating `SKILL.md`.
 - Project-specific examples were moved out of the core skill and anonymized.
 - Book-framed reference files were removed and replaced with original operational guidance.
 - Trigger wording was narrowed to avoid over-activating for trivial software tasks.
 - Evals were added to make the expected behavior testable.
+- Reference-loading rules were strengthened to reduce the risk that split content is ignored.
 
 See `docs/content-audit.md` for the detailed content review.
 

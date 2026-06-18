@@ -12,7 +12,7 @@ This document records how the original uploaded skill package was adjusted for a
 | Long references | Two reference files were roughly 2,700 and 3,100 lines. | Removed and replaced with smaller topic-specific references under 250 lines each. |
 | Book-framed content | Two files were explicitly framed around named books. | Replaced with original operational guidance to reduce licensing and portfolio risk. |
 | Project-specific examples | Core skill mentioned specific portfolio/project names and guidance. | Removed from core skill; useful patterns were anonymized in `examples/`. |
-| Prompt behavior | Source prompt had strong engineering principles but less explicit output structure. | Added operating workflow, rubric, reference loading rules, and final response formats. |
+| Prompt behavior | Source prompt had strong engineering principles but less explicit output structure. | Added operating workflow, rubric, explicit reference-loading rules, deep-design heuristics, and final response formats. |
 | Public repo metadata | Source repo lacked license, security, changelog, contribution guide, evals, and validation. | Added all of them. |
 
 ## Splitting decision
@@ -31,6 +31,7 @@ Current split:
 | `references/testing-strategy.md` | Test targeting and verification reporting. |
 | `references/debugging-protocol.md` | Root-cause debugging workflow. |
 | `references/final-reporting.md` | Final answer formats and honesty rules. |
+| `references/deep-design-heuristics.md` | Deeper abstraction, interface, information-hiding, and change-amplification heuristics. |
 | `assets/AGENTS-snippet.md` | Always-on engineering defaults users can copy into projects. |
 | `examples/anonymized-domain-boundaries.md` | Portfolio-derived examples without core-skill coupling. |
 
@@ -83,7 +84,7 @@ Current state of this generated repo:
 | Security notes | Ready |
 | Evals | Starter evals included |
 | CI validation | Included |
-| Content split | Completed |
+| Content split | Completed; deeper design material preserved in a compact optional reference |
 | Project leakage | Removed from core, anonymized in examples |
 | Copyright-risk framing | Removed from shipped references |
 | Remaining action | Publish the repository, tag `v1.0.0`, and test install from a clean directory. |
@@ -93,4 +94,4 @@ Current state of this generated repo:
 1. Run real output comparisons with and without the skill.
 2. Add 5-10 more evals from your actual portfolio projects, anonymized if public.
 3. Add screenshots or terminal recordings to your portfolio page after publishing.
-4. Tag the first GitHub release as `v1.0.0`.
+4. Tag the first GitHub release as `v1.1.0`.

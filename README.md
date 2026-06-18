@@ -1,0 +1,156 @@
+# Software Design Engineering Skill
+
+An installable Agent Skill for software architecture review, maintainability analysis, refactoring plans, test strategy, debugging discipline, and pragmatic implementation decisions.
+
+This repository is structured as a single-skill repo: the repository root contains `SKILL.md`, with optional `references/`, `scripts/`, `assets/`, `evals/`, and `agents/` metadata.
+
+## Install
+
+```bash
+npx skills add benedictdavon/software-design-engineering
+```
+
+Install globally for supported agents:
+
+```bash
+npx skills add benedictdavon/software-design-engineering -g
+```
+
+Use without installing:
+
+```bash
+npx skills use benedictdavon/software-design-engineering
+```
+
+## Manual install for Codex
+
+User-scoped install:
+
+```bash
+mkdir -p ~/.agents/skills
+cp -R software-design-engineering ~/.agents/skills/software-design-engineering
+```
+
+Repo-scoped install:
+
+```bash
+mkdir -p .agents/skills
+cp -R software-design-engineering .agents/skills/software-design-engineering
+```
+
+## When to use
+
+Use this skill when the coding agent should reason like a careful senior engineer instead of only generating code:
+
+- architecture or design planning
+- refactoring strategy
+- code review
+- debugging with root-cause analysis
+- testing and verification planning
+- risky changes across multiple modules or layers
+- service/repository/controller/component boundary decisions
+
+Do not use it for one-line fixes, formatting-only edits, pure writing tasks, or framework/API documentation lookup.
+
+## Example prompts
+
+```txt
+Use the software-design-engineering skill to review this pull request for maintainability risks.
+```
+
+```txt
+Use the software-design-engineering skill to plan a refactor for this route handler. It validates input, queries the database, calculates scores, calls an LLM, and formats the response.
+```
+
+```txt
+Use the software-design-engineering skill to compare two architecture options before implementing this feature.
+```
+
+```txt
+Use the software-design-engineering skill to design a test plan for this inventory transaction flow.
+```
+
+## What the skill checks
+
+- change amplification
+- cognitive load
+- hidden dependencies
+- duplicated knowledge
+- information leakage
+- shallow modules
+- temporal coupling
+- misplaced business rules
+- fragile provider/database/file-format dependencies
+- missing tests around risky behavior
+- dishonest or vague final reporting
+
+## Repository contents
+
+```txt
+software-design-engineering/
+|-- SKILL.md
+|-- README.md
+|-- LICENSE
+|-- SECURITY.md
+|-- CHANGELOG.md
+|-- CONTRIBUTING.md
+|-- THIRD_PARTY_NOTICES.md
+|-- AGENTS.md
+|-- agents/
+|   `-- openai.yaml
+|-- assets/
+|   |-- AGENTS-snippet.md
+|   `-- engineering-review-template.md
+|-- docs/
+|   |-- content-audit.md
+|   |-- prompt-design-notes.md
+|   `-- release-checklist.md
+|-- evals/
+|   |-- README.md
+|   |-- trigger-queries.json
+|   `-- evals.json
+|-- examples/
+|   `-- anonymized-domain-boundaries.md
+|-- references/
+|   |-- anti-patterns.md
+|   |-- boundaries.md
+|   |-- code-review-rubric.md
+|   |-- debugging-protocol.md
+|   |-- final-reporting.md
+|   |-- refactoring-protocol.md
+|   `-- testing-strategy.md
+`-- scripts/
+    |-- generate_engineering_review_template.py
+    `-- validate_skill.py
+```
+
+## Design choices
+
+The original skill was condensed and split for public use:
+
+- The main `SKILL.md` now contains the activation scope and core workflow only.
+- Long reference material was split into smaller topic files.
+- Project-specific examples were moved out of the core skill and anonymized.
+- Book-framed reference files were removed and replaced with original operational guidance.
+- Trigger wording was narrowed to avoid over-activating for trivial software tasks.
+- Evals were added to make the expected behavior testable.
+
+See `docs/content-audit.md` for the detailed content review.
+
+## Validation
+
+Run the local validator:
+
+```bash
+python3 scripts/validate_skill.py
+```
+
+The validator checks required files, frontmatter, line-count budgets, reference size, and accidental inclusion of removed project/book-specific phrases.
+
+## Safety
+
+The included Python scripts are local-only and standard-library-only. They do not access the network. The template generator writes a Markdown review template to stdout or to a user-provided output path.
+
+## License
+
+Apache-2.0. See `LICENSE`.

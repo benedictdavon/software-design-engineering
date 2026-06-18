@@ -16,3 +16,7 @@ They are intentionally tool-agnostic. Adapt them to the eval harness used by you
 3. Update `SKILL.md` and references when an eval reveals unclear routing or weak output.
 
 Do not claim the skill improves results until you have run real comparisons.
+
+## Version 1.1.0 additions
+
+The eval set includes a provider-boundary case to check whether the skill preserves deeper design behavior after splitting long material into smaller references. The target behavior is not merely "add a wrapper"; the response should reason about information hiding, change amplification, policy/mechanism separation, and what should remain unabstracted.

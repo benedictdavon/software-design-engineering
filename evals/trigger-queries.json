@@ -24,6 +24,12 @@
     "reason": "Testing strategy, data normalization, API contract."
   },
   {
+    "id": "deep-design-comparison",
+    "query": "Compare two designs for hiding payment-provider complexity behind a stable interface. Focus on change amplification and whether the abstraction is too shallow.",
+    "should_trigger": true,
+    "reason": "Deep design, information hiding, change amplification, and abstraction judgment."
+  },
+  {
     "id": "simple-typo",
     "query": "Fix this TypeScript typo: const usreName = user.name;",
     "should_trigger": false,

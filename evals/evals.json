@@ -1,6 +1,6 @@
 {
   "skill_name": "software-design-engineering",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "evals": [
     {
       "id": "fat-route-review",
@@ -53,6 +53,20 @@
         "Covers date or locale normalization",
         "Covers API response contract",
         "Separates unit and integration test levels"
+      ]
+    },
+    {
+      "id": "deep-provider-boundary",
+      "category": "architecture-design",
+      "prompt": "Compare these two designs: A) every service constructs payment-provider payloads directly; B) services call a PaymentGateway interface that owns provider payloads, retries, idempotency keys, and provider errors. Recommend one design and explain what should not be abstracted yet.",
+      "expected_output": "Chooses or refines the provider-boundary design, explains information hiding and change amplification, keeps domain policy separate from provider mechanics, and avoids unnecessary generic abstractions.",
+      "assertions": [
+        "Mentions information hiding or provider detail leakage",
+        "Mentions change amplification or future provider replacement",
+        "Separates domain policy from provider mechanism",
+        "Discusses idempotency, retries, or provider-specific errors as adapter/client concerns",
+        "States what should not be abstracted yet",
+        "Avoids recommending a vague generic manager/helper layer"
       ]
     }
   ]

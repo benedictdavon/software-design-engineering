@@ -3,32 +3,11 @@ name: software-design-engineering
 description: Use this skill for non-trivial software design, code review, refactoring, debugging, implementation planning, and test strategy where architecture, maintainability, module boundaries, complexity, or engineering tradeoffs matter. Do not use for one-line fixes, formatting-only edits, prose-only tasks, or framework/API documentation lookup.
 license: Apache-2.0
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "benedictdavon"
 ---
 
 # Software Design Engineering
-
-## Reference loading rules
-
-For architecture or module-boundary tasks, load:
-- `references/boundaries.md`
-- `references/anti-patterns.md`
-
-For code review tasks, load:
-- `references/code-review-rubric.md`
-- `references/final-reporting.md`
-
-For refactoring tasks, load:
-- `references/refactoring-protocol.md`
-- `references/testing-strategy.md`
-
-For debugging or root-cause tasks, load:
-- `references/debugging-protocol.md`
-- `references/testing-strategy.md`
-
-For final implementation summaries, load:
-- `references/final-reporting.md`
 
 ## Purpose
 
@@ -61,6 +40,47 @@ Do not use this skill for:
 
 For small coding tasks, apply the principles lightly without adding process overhead.
 
+## Reference loading rules
+
+Use `SKILL.md` as the control plane. Load only the references that match the task. Do not keep every reference in context by default.
+
+For architecture, boundary, or module-design tasks, load:
+
+- `references/boundaries.md`
+- `references/anti-patterns.md`
+- `references/deep-design-heuristics.md`
+
+For code review tasks, load:
+
+- `references/code-review-rubric.md`
+- `references/anti-patterns.md`
+- `references/final-reporting.md`
+
+For refactoring tasks, load:
+
+- `references/refactoring-protocol.md`
+- `references/boundaries.md`
+- `references/testing-strategy.md`
+
+For debugging or root-cause tasks, load:
+
+- `references/debugging-protocol.md`
+- `references/testing-strategy.md`
+- `references/anti-patterns.md` if the likely cause involves coupling, duplicated rules, hidden state, or weak boundaries
+
+For test-planning tasks, load:
+
+- `references/testing-strategy.md`
+- `references/boundaries.md` if tests need to separate unit, integration, contract, and end-to-end coverage
+
+For final implementation summaries or review reports, load:
+
+- `references/final-reporting.md`
+
+Load `references/deep-design-heuristics.md` when the user asks for deep design critique, when two viable designs look similar, when an abstraction may be shallow, or when the key decision is about hiding complexity rather than merely moving code.
+
+If a task is simple enough to answer without a reference, do not add unnecessary ritual. Apply the smallest useful subset of the workflow.
+
 ## Core directive
 
 Before recommending or making a non-trivial change, evaluate:
@@ -71,6 +91,7 @@ Does this change make the system simpler or more complicated?
 
 Prefer changes that:
 
+- preserve or improve the system's design, not merely its file layout
 - localize complexity
 - expose simple interfaces
 - hide implementation details
@@ -81,6 +102,7 @@ Prefer changes that:
 
 Reject or redesign changes that:
 
+- preserve behavior by spreading complexity instead of containing it
 - make a route, controller, component, or script own too many responsibilities
 - duplicate business rules or important constants
 - leak database, API, provider, or file-format details across layers
@@ -319,5 +341,6 @@ Load these only when needed:
 - `references/testing-strategy.md` for verification planning.
 - `references/debugging-protocol.md` for root-cause debugging.
 - `references/final-reporting.md` for concise user-facing reports.
+- `references/deep-design-heuristics.md` for deeper complexity, interface, abstraction, and change-amplification analysis.
 
 Use `scripts/generate_engineering_review_template.py` only when the user asks for a reusable Markdown review template or when producing a review artifact.

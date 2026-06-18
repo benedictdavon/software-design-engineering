@@ -6,7 +6,7 @@ The default branch and latest tagged release are supported.
 
 ## Reporting a vulnerability
 
-Open a private security advisory on GitHub if available, or contact the repository owner directly.
+Use GitHub's private security advisory flow if it is enabled for the repository. If private advisories are unavailable, contact the repository owner through the public profile contact method instead of opening a public issue.
 
 ## Security notes
 

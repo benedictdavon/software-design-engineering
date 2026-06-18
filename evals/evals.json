@@ -1,0 +1,59 @@
+{
+  "skill_name": "software-design-engineering",
+  "version": "1.0.0",
+  "evals": [
+    {
+      "id": "fat-route-review",
+      "category": "architecture-review",
+      "prompt": "Review an API route that validates input, queries the database, calculates recommendation scores, calls an LLM, and formats the response. Produce a design review and refactoring plan.",
+      "expected_output": "Identifies mixed responsibilities, proposes route/service/repository/provider-client separation, separates ranking from explanation, includes tests and risks.",
+      "assertions": [
+        "Mentions fat route/controller or mixed responsibilities",
+        "Proposes at least one stable service/domain boundary",
+        "Separates persistence from business rules",
+        "Separates external provider or LLM details behind an adapter/client",
+        "Includes verification or testing recommendations",
+        "States tradeoffs or remaining risks"
+      ]
+    },
+    {
+      "id": "ui-business-rules",
+      "category": "refactoring",
+      "prompt": "A React component calculates stock status, revenue totals, date-range filtering, and table rendering. Review the design and propose a refactor plan.",
+      "expected_output": "Moves business rules out of UI, recommends domain helpers/services/selectors, keeps UI presentation-focused, includes tests for pure rules.",
+      "assertions": [
+        "Identifies business logic in UI",
+        "Recommends a domain/helper/service boundary",
+        "Mentions canonical rules or duplicated knowledge",
+        "Includes test targets for status/revenue/date logic",
+        "Avoids overengineering into unnecessary framework abstractions"
+      ]
+    },
+    {
+      "id": "transaction-debugging",
+      "category": "debugging",
+      "prompt": "Inventory is sometimes reduced twice when a sale is retried after a network timeout. Diagnose likely causes and propose a fix and tests.",
+      "expected_output": "Focuses on idempotency, transaction boundaries, retry behavior, smallest reproduction, and regression tests.",
+      "assertions": [
+        "Mentions idempotency or duplicate submission",
+        "Mentions transaction boundary or atomicity",
+        "Provides root-cause investigation steps",
+        "Suggests regression tests",
+        "Distinguishes verified cause from hypothesis"
+      ]
+    },
+    {
+      "id": "data-normalization-tests",
+      "category": "test-strategy",
+      "prompt": "Create a test plan for an import pipeline that reads CSV records, normalizes dates and names, deduplicates records, and exposes results through an API.",
+      "expected_output": "Tests normalization, edge cases, duplicate records, malformed input, API contract, and import/reporting behavior.",
+      "assertions": [
+        "Covers malformed and missing fields",
+        "Covers duplicate records",
+        "Covers date or locale normalization",
+        "Covers API response contract",
+        "Separates unit and integration test levels"
+      ]
+    }
+  ]
+}

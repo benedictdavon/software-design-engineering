@@ -1,0 +1,50 @@
+[
+  {
+    "id": "fat-route-review",
+    "query": "Review this API route for architecture issues. It validates input, queries the database, ranks candidates, calls an LLM, and formats the response.",
+    "should_trigger": true,
+    "reason": "Architecture, boundaries, maintainability, external provider coupling."
+  },
+  {
+    "id": "refactor-plan",
+    "query": "Plan a refactor for this feature. The React component contains business rules and depends on raw database-shaped data.",
+    "should_trigger": true,
+    "reason": "Refactoring and boundary separation."
+  },
+  {
+    "id": "debug-root-cause",
+    "query": "Debug why completed sales sometimes reduce inventory twice. Include likely root causes and verification steps.",
+    "should_trigger": true,
+    "reason": "Root-cause debugging, transaction behavior, tests."
+  },
+  {
+    "id": "test-strategy",
+    "query": "Create a test strategy for a service that imports CSV records, normalizes fields, deduplicates records, and exposes an API response.",
+    "should_trigger": true,
+    "reason": "Testing strategy, data normalization, API contract."
+  },
+  {
+    "id": "simple-typo",
+    "query": "Fix this TypeScript typo: const usreName = user.name;",
+    "should_trigger": false,
+    "reason": "One-line obvious fix."
+  },
+  {
+    "id": "formatting-only",
+    "query": "Run Prettier on this file.",
+    "should_trigger": false,
+    "reason": "Formatting-only task."
+  },
+  {
+    "id": "readme-copy",
+    "query": "Rewrite this README introduction to sound friendlier.",
+    "should_trigger": false,
+    "reason": "Pure prose writing."
+  },
+  {
+    "id": "framework-doc-lookup",
+    "query": "Look up the latest Next.js routing API and show the syntax.",
+    "should_trigger": false,
+    "reason": "Framework documentation lookup should use a framework/docs skill or web lookup."
+  }
+]

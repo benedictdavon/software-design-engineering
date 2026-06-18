@@ -23,6 +23,7 @@ REQUIRED_FILES = [
     "references/testing-strategy.md",
     "references/debugging-protocol.md",
     "references/final-reporting.md",
+    "references/deep-design-heuristics.md",
     "evals/trigger-queries.json",
     "evals/evals.json",
 ]

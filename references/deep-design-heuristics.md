@@ -1,6 +1,6 @@
 # Deep Design Heuristics
 
-Use this reference when a task needs deeper design judgment than a checklist can provide. The goal is to preserve the depth of the original skill without making `SKILL.md` too large.
+Use this reference when a task needs design judgment beyond a checklist. The goal is to keep the main `SKILL.md` concise while retaining guidance for harder design decisions.
 
 ## Core question
 

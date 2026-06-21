@@ -91,7 +91,7 @@ Does this change make the system simpler or more complicated?
 
 Prefer changes that:
 
-- preserve or improve the system's design, not merely its file layout
+- preserve or improve the system's design, not only its file layout
 - localize complexity
 - expose simple interfaces
 - hide implementation details
@@ -243,7 +243,7 @@ If tests cannot be run or added, report the gap honestly.
 
 ### 9. Refactor with restraint
 
-Refactor when it reduces complexity, not merely when code can be rearranged.
+Refactor when it reduces complexity, not only when code can be rearranged.
 
 Good reasons to refactor:
 

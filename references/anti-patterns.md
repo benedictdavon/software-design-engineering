@@ -81,7 +81,7 @@ Many functions accept context/config/request objects only to pass them deeper.
 Fix:
 
 ```txt
-Move the operation closer to the data, narrow the argument, or expose a higher-level workflow.
+Move the operation closer to the data, narrow the argument, or expose a workflow-level operation.
 ```
 
 ## Temporal coupling

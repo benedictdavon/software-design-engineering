@@ -2,7 +2,7 @@
 
 ## 1.1.0 - 2026-06-18
 
-Depth-preservation update for the public portfolio repo.
+Reference-routing update for the installable skill.
 
 ### Added
 
@@ -12,12 +12,12 @@ Depth-preservation update for the public portfolio repo.
 
 ### Changed
 
-- Updated README and docs to explain how split references preserve skill depth.
+- Updated README and docs to explain how split references keep `SKILL.md` focused.
 - Updated local validator to require the deep-design reference.
 
 ## 1.0.0 - 2026-06-18
 
-Initial public portfolio-ready release.
+Initial public release.
 
 ### Added
 
@@ -27,7 +27,7 @@ Initial public portfolio-ready release.
 - Anonymized domain-boundary examples.
 - `agents/openai.yaml` metadata.
 - `assets/AGENTS-snippet.md` for always-on engineering defaults.
-- Starter evals and trigger queries.
+- Initial evals and trigger queries.
 - Local validation script.
 - GitHub Actions validation workflow.
 - Apache-2.0 license, security notes, and contribution guide.

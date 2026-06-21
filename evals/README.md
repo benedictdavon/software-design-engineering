@@ -19,4 +19,4 @@ Do not claim the skill improves results until you have run real comparisons.
 
 ## Version 1.1.0 additions
 
-The eval set includes a provider-boundary case to check whether the skill preserves deeper design behavior after splitting long material into smaller references. The target behavior is not merely "add a wrapper"; the response should reason about information hiding, change amplification, policy/mechanism separation, and what should remain unabstracted.
+The eval set includes a provider-boundary case to check whether the skill keeps design behavior after splitting long material into smaller references. The response should reason about information hiding, change amplification, policy/mechanism separation, and what should remain unabstracted.

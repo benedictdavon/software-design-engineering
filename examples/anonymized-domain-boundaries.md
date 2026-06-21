@@ -1,6 +1,6 @@
 # Anonymized Domain Boundary Examples
 
-These examples preserve useful architecture patterns from portfolio-style projects without placing project-specific instructions in the core skill.
+These examples capture architecture patterns from real projects without placing project-specific instructions in the core skill.
 
 ## AI-assisted catalog/recommendation app
 

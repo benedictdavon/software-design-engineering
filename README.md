@@ -103,8 +103,7 @@ software-design-engineering/
 |   `-- engineering-review-template.md
 |-- docs/
 |   |-- content-audit.md
-|   |-- prompt-design-notes.md
-|   `-- release-checklist.md
+|   `-- prompt-design-notes.md
 |-- evals/
 |   |-- README.md
 |   |-- trigger-queries.json
@@ -127,11 +126,11 @@ software-design-engineering/
 
 ## Design choices
 
-The original skill was condensed and split for public use:
+The original skill was condensed and split for this repository:
 
 - The main `SKILL.md` now contains the activation scope, explicit reference-routing rules, and core workflow only.
 - Long reference material was split into smaller topic files.
-- A compact `deep-design-heuristics.md` reference preserves deeper design judgment without bloating `SKILL.md`.
+- A compact `deep-design-heuristics.md` reference keeps design guidance out of `SKILL.md`.
 - Project-specific examples were moved out of the core skill and anonymized.
 - Book-framed reference files were removed and replaced with original operational guidance.
 - Trigger wording was narrowed to avoid over-activating for trivial software tasks.

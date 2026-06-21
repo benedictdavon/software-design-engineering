@@ -2,7 +2,7 @@
 
 ## Activation design
 
-The skill description is intentionally narrow. It front-loads the main trigger terms:
+The skill description is intentionally narrow. It starts with the main trigger terms:
 
 - software design
 - code review
@@ -33,7 +33,7 @@ The skill uses a repeated engineering decision frame:
 Does this change make the system simpler or more complicated?
 ```
 
-This is operationalized through:
+The workflow applies this through:
 
 - two-design comparison for non-trivial work
 - boundary ownership
@@ -99,12 +99,12 @@ When the skill performs poorly, update the smallest relevant part:
 - weak test planning -> edit `references/testing-strategy.md`
 - repeated failure mode -> add an eval
 
-## Depth preservation update
+## Reference-routing update
 
-Version 1.1.0 adds explicit reference-routing rules to `SKILL.md` and a compact `references/deep-design-heuristics.md` file. This preserves higher-level software-design judgment while keeping the main skill file small enough for reliable activation and scanning.
+Version 1.1.0 adds explicit reference-routing rules to `SKILL.md` and a compact `references/deep-design-heuristics.md` file. This keeps design guidance available while keeping the main skill file small enough for reliable activation and scanning.
 
 The intended behavior is:
 
 - `SKILL.md` decides whether and how to apply the skill.
-- Topic references provide deeper guidance only when relevant.
+- Topic references provide detailed guidance only when relevant.
 - `deep-design-heuristics.md` is loaded for abstraction, interface, change-amplification, and hidden-complexity decisions.

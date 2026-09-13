@@ -1,6 +1,6 @@
 # Evals
 
-These eval files are lightweight fixtures for checking whether the skill triggers on the right prompts and whether outputs contain the expected engineering reasoning.
+These eval files are lightweight fixtures for checking whether the skill triggers on the right prompts and whether outputs contain the expected engineering reasoning. They are package-level checks, not a benchmark of model quality.
 
 They are intentionally tool-agnostic. Adapt them to the eval harness used by your preferred agent platform.
 

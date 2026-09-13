@@ -87,7 +87,7 @@ Current repository state:
 | Content split | Completed; design guidance lives in a compact optional reference |
 | Project leakage | Removed from core, anonymized in examples |
 | Copyright-risk framing | Removed from shipped references |
-| Remaining action | Publish the repository, tag `v1.0.0`, and test install from a clean directory. |
+| Remaining action | Publish the repository, then test installation from a clean directory and tag a release when the owner is ready. |
 
 ## Recommended next improvements
 

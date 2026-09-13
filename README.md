@@ -1,5 +1,7 @@
 # Software Design Engineering Skill
 
+An installable, evaluation-oriented Agent Skill for software architecture review, maintainability analysis, refactoring plans, test strategy, debugging discipline, and pragmatic implementation decisions.
+
 An installable Agent Skill for software architecture review, maintainability analysis, refactoring plans, test strategy, debugging discipline, and pragmatic implementation decisions.
 
 This repository is structured as a single-skill repo: the repository root contains `SKILL.md`, with optional `references/`, `scripts/`, `assets/`, `evals/`, and `agents/` metadata.
@@ -148,6 +150,8 @@ python3 scripts/validate_skill.py
 ```
 
 The validator checks required files, frontmatter, line-count budgets, reference size, and accidental inclusion of removed project/book-specific phrases.
+
+This repository validates the skill package and its prompt fixtures. The included evals are structured scenarios, not evidence of improved model performance or production usage; real output comparisons remain future work.
 
 ## Safety
 

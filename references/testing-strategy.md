@@ -35,7 +35,7 @@ End-to-end test:
 
 ## Edge case checklist
 
-Consider:
+Select cases that can occur at the tested boundary or represent a meaningful risk; do not generate checks or defenses for every item by default. Consider:
 
 - empty input
 - missing fields
@@ -87,3 +87,9 @@ Avoid:
 - hardcoded network calls in domain logic
 - tests depending on unrelated UI or persistence details
 - only testing the happy path
+
+## Behavioral coverage and integrity
+
+Test observable outcomes and invariants rather than incidental call counts or private structure unless those details are contractual. Use focused pure-function tests for domain rules and integration tests where interactions carry risk. Replace redundant implementation-coupled tests only after preserving relevant behavioral coverage.
+
+Never weaken assertions, skip checks, or special-case test inputs to obtain a pass. Legitimate test changes include changed requirements, verified defects, flaky-test repair, and maintenance of equivalent coverage. Explain material changes. Investigate conflicting test expectations and report unresolved conflicts; do not silently reinterpret requirements. Run final checks after the last material edit.

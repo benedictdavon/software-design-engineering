@@ -2,27 +2,11 @@
 
 Use this when asked to review code, a pull request, a patch, or an implementation plan.
 
-## Review output format
+## Review discipline
 
-```txt
-Summary:
-  One-paragraph assessment.
+A review is read-only unless implementation is requested. Ground findings in specific code and an actual failure, contract violation, or credible change scenario. Explain impact and the smallest durable remedy. Do not invent findings or require a fixed number of recommendations; no change is a valid result. Treat patch size, file count, and complexity metrics as investigation signals, not verdicts.
 
-High-risk issues:
-  Items that can cause bugs, security problems, data corruption, or major maintenance cost.
-
-Maintainability issues:
-  Boundary leaks, duplicated knowledge, unclear names, shallow abstractions, test gaps.
-
-Recommended changes:
-  Concrete edits ordered by impact.
-
-Tests/checks:
-  Existing coverage, missing coverage, commands to run.
-
-Residual risk:
-  What may still fail after the suggested change.
-```
+For reporting, follow [Final reporting](final-reporting.md).
 
 ## Complexity
 
@@ -32,13 +16,14 @@ Check:
 - Are unrelated responsibilities mixed?
 - Is there a simpler durable interface?
 - Can a future maintainer understand the behavior without reading many files?
-- Is the complexity pulled downward into the owning module instead of pushed to callers?
+- Is complexity contained by its owner rather than spread to callers?
+- Are there speculative additions, duplicated implementations, unrelated edits, hidden failures, or unjustified compatibility paths?
 
 ## Boundaries
 
 Check:
 
-- Are routes/controllers thin enough?
+- Where layers exist, do they own coherent responsibilities?
 - Are UI components free of domain rules?
 - Are repositories hiding persistence details?
 - Are provider-specific payloads isolated?
@@ -49,7 +34,7 @@ Check:
 Check:
 
 - Is each important rule represented in one place?
-- Are magic numbers named?
+- Are repeated or domain-significant values represented clearly?
 - Are validation and normalization centralized?
 - Are invalid states prevented or caught early?
 - Are transaction boundaries explicit where data must remain consistent?
@@ -63,6 +48,7 @@ Check:
 - Is there a regression test for fixed bugs?
 - Are integration boundaries mocked or tested at the right level?
 - Are tests coupled to implementation details unnecessarily?
+- Were assertions weakened or checks bypassed? If tests changed, was meaningful coverage preserved or a requirement change explained?
 
 ## Security and reliability
 
@@ -72,7 +58,7 @@ Check:
 - Are inputs validated before use?
 - Are secrets excluded from logs and responses?
 - Are errors handled at the level where recovery is possible?
-- Are retries, idempotency, and partial failures considered for external systems?
+- Are recovery, retries, idempotency, and partial failures handled where actual risk requires them?
 
 ## Review severity scale
 

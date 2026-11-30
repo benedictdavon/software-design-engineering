@@ -1,6 +1,6 @@
 # Refactoring Protocol
 
-Use this when the requested work includes restructuring, simplifying, or cleaning up code.
+Use this for authorized restructuring. A review or refactoring plan is not permission to modify code. No change is valid when benefits do not justify risk.
 
 ## Refactor only for a reason
 
@@ -31,8 +31,8 @@ Weak reasons:
 4. Move code without changing behavior when possible.
 5. Rename for domain clarity.
 6. Centralize duplicated rules only after confirming they represent the same concept.
-7. Run tests or document which checks could not be run.
-8. Report changed boundaries and remaining risk.
+7. Inspect your task-introduced edits for unnecessary structure, superseded paths, and temporary artifacts. Confirm consumers before removing obsolete behavior; never revert changes you did not make.
+8. Run focused checks on the final state and report what ran or could not run. Stop when the request is done.
 
 ## Refactoring sequence examples
 
@@ -43,10 +43,8 @@ Before:
   route owns validation, database query, business rule, provider call, response shape
 
 After:
-  route validates and calls use-case/service
-  service orchestrates workflow
-  repository handles queries
-  provider client hides API payload
+  route validates and calls existing or focused use-case logic
+  persistence and provider details stay behind justified boundaries
 ```
 
 ### Business rule out of UI
@@ -81,5 +79,5 @@ Avoid:
 - changing public contracts without migration notes
 - moving code across layers before understanding ownership
 - creating new abstractions without reducing caller knowledge
-- deleting tests because they are inconvenient
+- deleting or weakening tests to obtain a pass; superseded tests may be replaced with equivalent behavioral coverage
 - claiming a refactor is safe without verification

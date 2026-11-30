@@ -2,8 +2,6 @@
 
 An installable, evaluation-oriented Agent Skill for software architecture review, maintainability analysis, refactoring plans, test strategy, debugging discipline, and pragmatic implementation decisions.
 
-An installable Agent Skill for software architecture review, maintainability analysis, refactoring plans, test strategy, debugging discipline, and pragmatic implementation decisions.
-
 This repository is structured as a single-skill repo: the repository root contains `SKILL.md`, with optional `references/`, `scripts/`, `assets/`, `evals/`, and `agents/` metadata.
 
 ## Install
@@ -39,6 +37,10 @@ Repo-scoped install:
 mkdir -p .agents/skills
 cp -R software-design-engineering .agents/skills/software-design-engineering
 ```
+
+## Optional always-on defaults
+
+Copy or adapt [assets/AGENTS-snippet.md](assets/AGENTS-snippet.md) into applicable project instructions (for example, AGENTS.md for Codex or CLAUDE.md for Claude Code). Installing the skill alone does not automatically activate the snippet. The skill is independently usable and retains the same essential guardrails.
 
 ## When to use
 
@@ -85,6 +87,9 @@ Use the software-design-engineering skill to design a test plan for this invento
 - fragile provider/database/file-format dependencies
 - missing tests around risky behavior
 - dishonest or vague final reporting
+- speculative abstractions, unnecessary dependencies and compatibility paths
+- hidden failures, test manipulation, scope creep, and unnecessary task-introduced edits
+- valid no-change review outcomes
 
 ## Repository contents
 
@@ -128,7 +133,7 @@ software-design-engineering/
 
 ## Design choices
 
-The original skill was condensed and split for this repository:
+Version 1.2.0 retains one skill with selectively loaded references. It prioritizes the simplest maintainable solution, concrete justification for complexity, and proportionate verification. Reviews and plans are read-only unless implementation is requested. The original packaging decisions include:
 
 - The main `SKILL.md` now contains the activation scope, explicit reference-routing rules, and core workflow only.
 - Long reference material was split into smaller topic files.
@@ -137,9 +142,9 @@ The original skill was condensed and split for this repository:
 - Book-framed reference files were removed and replaced with original operational guidance.
 - Trigger wording was narrowed to avoid over-activating for trivial software tasks.
 - Evals were added to make the expected behavior testable.
-- Reference-loading rules were strengthened to reduce the risk that split content is ignored.
+- Reference-loading rules were strengthened in v1.1 to reduce the risk that split content is ignored. In v1.2, a judgment-based routing table replaces the mandatory per-task bundles, and the essential guardrails live in `SKILL.md` itself.
 
-See `docs/content-audit.md` for the detailed content review.
+See `docs/content-audit.md` for the original packaging audit and `docs/prompt-design-notes.md` for the current instruction design.
 
 ## Validation
 
@@ -151,7 +156,7 @@ python3 scripts/validate_skill.py
 
 The validator checks required files, frontmatter, line-count budgets, reference size, and accidental inclusion of removed project/book-specific phrases.
 
-This repository validates the skill package and its prompt fixtures. The included evals are structured scenarios, not evidence of improved model performance or production usage; real output comparisons remain future work.
+This repository validates the skill package and its prompt fixtures. The included evals are structured scenarios, not evidence of improved model performance or production usage; real output comparisons remain future work. See [the development evaluation plan](evals/README.md).
 
 ## Safety
 

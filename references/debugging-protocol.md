@@ -1,6 +1,6 @@
 # Debugging Protocol
 
-Use this for bug fixing, production issue analysis, and root-cause investigation.
+Use this for bug fixing, production issue analysis, and root-cause investigation. Investigate without editing code when the user requests diagnosis only.
 
 ## Steps
 
@@ -11,8 +11,8 @@ Use this for bug fixing, production issue analysis, and root-cause investigation
 5. Check data quality before blaming ranking, AI/model, or presentation logic.
 6. Form one hypothesis at a time.
 7. Verify with logs, tests, traces, or controlled examples.
-8. Fix the root cause, not only the symptom.
-9. Add a regression test, guard, or monitoring note when the bug could return.
+8. Fix the verified cause within scope. Do not mask it with broad exception handling, silent defaults, speculative retries, delays, or input-specific workarounds. If cause remains uncertain, state the limitation and evidence needed.
+9. Verify the original failure and add focused regression coverage where risk warrants it. Recover from expected failures where recovery is correct and observable; preserve required safeguards.
 
 ## Debugging questions
 
@@ -38,21 +38,4 @@ Ask:
 - time zone, locale, or date-range logic is scattered
 - async sequencing relies on timing instead of explicit state
 
-## Final debugging report
-
-```txt
-Failure:
-  What the user observed.
-
-Root cause:
-  The smallest verified cause.
-
-Fix:
-  What changed and why it addresses the cause.
-
-Verification:
-  Tests, logs, reproduction steps, or checks run.
-
-Regression protection:
-  Test, guard, assertion, or follow-up recommendation.
-```
+For reporting, follow [Final reporting](final-reporting.md).

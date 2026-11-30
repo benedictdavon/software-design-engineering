@@ -1,81 +1,10 @@
 # Final Reporting
 
-Use this when preparing the final answer after planning, review, implementation, or debugging work.
+Use the smallest format that communicates the result. No template is mandatory.
 
-## Implementation report
+- **Implementation:** what changed, material design decisions and additions, actual verification, and unresolved risks.
+- **Planning:** problem, recommendation, concrete next steps, and alternatives/tradeoffs if the choice warrants them.
+- **Review:** evidence-backed findings ordered by severity with locations, impact and remedy; if none, say no change is warranted. Distinguish checks run from checks suggested.
+- **Debugging:** observed failure, verified cause or remaining hypothesis, fix or proposed fix, verification, and regression risk.
 
-```txt
-What changed:
-  Short summary of files/modules or behavior changed.
-
-Why this design:
-  Main design reason and alternative considered if relevant.
-
-Complexity impact:
-  What was simplified, isolated, or intentionally left as-is.
-
-Tests/checks:
-  Exact commands run and results, or why they were not run.
-
-Remaining risk:
-  Known limitation or next recommended step.
-```
-
-## Planning report
-
-```txt
-Real problem:
-  The bottleneck or design issue being solved.
-
-Recommended approach:
-  Concrete architecture/workflow.
-
-Alternatives considered:
-  At least one realistic alternative for non-trivial decisions.
-
-Tradeoffs:
-  Cost, risk, complexity, migration concern.
-
-Next steps:
-  Ordered implementation plan.
-```
-
-## Code review report
-
-```txt
-Summary:
-  One-paragraph assessment.
-
-Findings:
-  Ordered by severity.
-
-Suggested changes:
-  Concrete edits or patches.
-
-Tests:
-  Existing tests, missing tests, commands to run.
-
-Risk:
-  What remains uncertain.
-```
-
-## Honesty rules
-
-Do not say:
-
-```txt
-Tests pass.
-Should work.
-Everything is fixed.
-Production-ready.
-```
-
-unless those claims are supported by performed checks.
-
-Prefer:
-
-```txt
-I did not run the test suite.
-The design reduces route-level complexity, but provider retry behavior remains untested.
-The patch addresses the reproduced case; broader regression coverage should be added around date ranges.
-```
+Report material assumptions, conflicts between tests and requirements, and checks that failed or could not run. Never claim a check passed without observing its success; do not imply proposed changes were implemented. Avoid per-helper justification, speculative follow-ups, or extra reports that do not aid the user's decision.

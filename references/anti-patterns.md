@@ -11,7 +11,7 @@ The route validates input, queries the database, normalizes data, computes busin
 Fix:
 
 ```txt
-Route parses and validates. Service orchestrates. Repository handles persistence. Integration client hides provider details.
+Separate responsibilities at the smallest useful boundary. Reuse existing modules; do not automatically create a service, repository, and integration client.
 ```
 
 ## Business logic in UI
@@ -53,7 +53,7 @@ Frontend depends on database row names. Prompt code depends on raw persistence m
 Fix:
 
 ```txt
-Use DTOs, normalization modules, repositories, and adapter interfaces.
+Contain leaking details with existing boundaries or a focused concrete module. Introduce DTOs or adapter interfaces only when they reduce caller knowledge or enforce a contract.
 ```
 
 ## Shallow module
@@ -123,7 +123,7 @@ A quick experiment enters the main path without validation, tests, cleanup, or b
 Fix:
 
 ```txt
-Label prototypes clearly. Rebuild useful findings into production-quality modules before relying on them.
+Label prototypes clearly. Before relying on one in production, address its actual correctness, security, and operational risks; reuse sound code rather than automatically rebuilding it.
 ```
 
 ## Fake generalization
@@ -153,3 +153,23 @@ Fix:
 ```txt
 State what changed, why, what was tested, and what risks remain.
 ```
+
+## Parallel implementations and speculative infrastructure
+
+Search for an existing implementation or framework capability first. Do not add a second normalizer, custom cache, registry, factory, plugin system, configuration flag, or dependency for symmetry or hypothetical flexibility. Extend or replace the canonical path if warranted; check consumers before removing obsolete code.
+
+## Defensive duplication and artificial success
+
+Validate untrusted data at its actual entry point. Do not silently turn invariant violations, required-config failures, or unexpected exceptions into empty results or success. Handle expected failures where recovery is correct and observable. Retries require a failure model, bounded policy, and safe repeatability where relevant.
+
+## Speculative compatibility
+
+Preserve supported public contracts and real migration obligations. Do not add legacy branches, fallback schemas, or parallel paths for unidentified consumers.
+
+## Scope creep and cosmetic debt
+
+A local bug fix does not authorize unrelated renames, formatting, architecture rewrites, documentation, logging, or test additions. Report unrelated findings; update only affected artifacts. Review your own changes for temporary debugging files and obsolete task-introduced code without reverting others' work.
+
+## Test manipulation
+
+Do not hardcode test cases, skip failing checks, or weaken assertions to obtain a pass. Legitimate test maintenance preserves intended behavior or documents changed requirements. Investigate conflicts between tests and the request; report unresolved ones.

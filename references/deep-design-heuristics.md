@@ -36,7 +36,7 @@ Do not split code only because it is long. Split when the new boundary owns a st
 
 ## Change-amplification test
 
-Before choosing a design, simulate likely future changes:
+When future change is a material design concern, select realistic scenarios grounded in requirements, roadmap, or recurring history; do not implement hypothetical support:
 
 - add a field
 - rename a domain concept
@@ -118,13 +118,15 @@ This separation makes business decisions testable without full infrastructure.
 
 Do not introduce abstractions only because a future requirement might appear.
 
-Introduce an abstraction when:
+Introduce an abstraction for a concrete justification, for example:
 
-- two or more concrete uses share a real stable concept
-- an external dependency should be isolated
-- a rule has become duplicated
-- testing requires separating policy from infrastructure
-- the current implementation leaks details into callers
+- actual consumers share stable domain knowledge or need substitution
+- external dependency details leak into callers
+- an invariant, security boundary, or established architectural constraint needs enforcement
+- tests need a seam to isolate real infrastructure risks
+- a documented planned change warrants isolation now
+
+A second adapter is evidence of substitution need, not a prerequisite. A concrete client may suffice.
 
 Delay an abstraction when:
 
@@ -133,7 +135,9 @@ Delay an abstraction when:
 - the abstraction would mirror the underlying library
 - the only benefit is aesthetic symmetry
 
-When unsure, choose the smallest boundary that can absorb the next likely change.
+Apply the deletion test: would removing an abstraction spread complexity, expose details, increase coupling, or weaken an invariant, security, or reliability boundary? If none applies, inline or omit it. Check consumers and responsibilities before deleting existing boundaries.
+
+Compare options explicitly when the right approach is not evident and the choice has real tradeoffs or is costly to reverse. Otherwise decide directly. Prefer no change over a speculative refactor.
 
 ## Domain language
 
@@ -192,7 +196,7 @@ The goal is not abstraction everywhere. The goal is cheap replacement of unstabl
 
 ## Review output pattern
 
-When using this reference in a response, include:
+When a substantial design decision needs explanation, focus on:
 
 1. The main complexity source
 2. The boundary where that complexity should live

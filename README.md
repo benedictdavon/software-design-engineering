@@ -142,7 +142,7 @@ Version 1.2.0 retains one skill with selectively loaded references. It prioritiz
 - Book-framed reference files were removed and replaced with original operational guidance.
 - Trigger wording was narrowed to avoid over-activating for trivial software tasks.
 - Evals were added to make the expected behavior testable.
-- Reference-loading rules were strengthened to reduce the risk that split content is ignored.
+- Reference-loading rules were strengthened in v1.1 to reduce the risk that split content is ignored. In v1.2, a judgment-based routing table replaces the mandatory per-task bundles, and the essential guardrails live in `SKILL.md` itself.
 
 See `docs/content-audit.md` for the original packaging audit and `docs/prompt-design-notes.md` for the current instruction design.
 

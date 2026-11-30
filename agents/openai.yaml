@@ -1,7 +1,7 @@
 interface:
   display_name: "Software Design Engineering"
-  short_description: "Design, review, refactor, debug, and test non-trivial software changes with maintainability discipline."
+  short_description: "Design, review, debug, and implement non-trivial changes with minimal accidental complexity."
   brand_color: "#151E3F"
-  default_prompt: "Use the software-design-engineering skill to reason about this change's architecture, boundaries, complexity, tests, and tradeoffs."
+  default_prompt: "Use the software-design-engineering skill to reason about the requested change, reuse existing patterns, justify complexity, and verify behavior in proportion to risk."
 policy:
   allow_implicit_invocation: true

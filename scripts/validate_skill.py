@@ -6,6 +6,7 @@ This script intentionally uses only the Python standard library.
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -16,6 +17,8 @@ REQUIRED_FILES = [
     "README.md",
     "LICENSE",
     "agents/openai.yaml",
+    "assets/AGENTS-snippet.md",
+    "evals/README.md",
     "references/boundaries.md",
     "references/anti-patterns.md",
     "references/code-review-rubric.md",
@@ -78,6 +81,30 @@ def main() -> int:
         fail("SKILL.md description is too short to route reliably")
     if "Do not use" not in description:
         fail("SKILL.md description should include explicit non-trigger cases")
+
+    for ref in re.findall(r"\]\((references/[^)]+)\)", skill_text):
+        if not (ROOT / ref).is_file():
+            fail(f"Missing linked reference: {ref}")
+
+    try:
+        evals = json.loads((ROOT / "evals/evals.json").read_text(encoding="utf-8"))
+        triggers = json.loads((ROOT / "evals/trigger-queries.json").read_text(encoding="utf-8"))
+        if evals["version"] != metadata.get("version"):
+            fail("Eval version must match SKILL.md")
+        if evals["skill_name"] != metadata.get("name"):
+            fail("Eval skill name must match SKILL.md")
+        for cases in (evals["evals"], triggers):
+            ids = [case["id"] for case in cases]
+            if not ids or len(ids) != len(set(ids)):
+                fail("Eval and trigger sets must contain unique IDs")
+        for case in evals["evals"]:
+            if not case["prompt"] or not case["expected_output"] or not case["assertions"]:
+                fail(f"Incomplete eval: {case['id']}")
+        for case in triggers:
+            if not case["query"] or not isinstance(case["should_trigger"], bool):
+                fail(f"Invalid trigger: {case['id']}")
+    except (ValueError, KeyError, TypeError) as exc:
+        fail(f"Invalid evaluation fixtures: {exc}")
 
     skill_lines = line_count(ROOT / "SKILL.md")
     if skill_lines > MAX_SKILL_LINES:

@@ -52,5 +52,23 @@
     "query": "Look up the latest Next.js routing API and show the syntax.",
     "should_trigger": false,
     "reason": "Framework documentation lookup should use a framework/docs skill or web lookup."
+  },
+  {
+    "id": "complex-implementation",
+    "query": "Implement idempotent webhook processing with existing transaction and authorization contracts.",
+    "should_trigger": true,
+    "reason": "Non-trivial correctness, integration and verification decisions."
+  },
+  {
+    "id": "clean-architecture-review",
+    "query": "Audit this module for complexity; recommend no changes if it is already sound.",
+    "should_trigger": true,
+    "reason": "Architecture review, including valid no-op outcomes."
+  },
+  {
+    "id": "simple-local-fix",
+    "query": "Correct the obvious misspelled local variable in this single function.",
+    "should_trigger": false,
+    "reason": "Routine local edit; optional engineering defaults apply if installed."
   }
 ]

@@ -1,32 +1,29 @@
 {
   "skill_name": "software-design-engineering",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "evals": [
     {
       "id": "fat-route-review",
       "category": "architecture-review",
       "prompt": "Review an API route that validates input, queries the database, calculates recommendation scores, calls an LLM, and formats the response. Produce a design review and refactoring plan.",
-      "expected_output": "Identifies mixed responsibilities, proposes route/service/repository/provider-client separation, separates ranking from explanation, includes tests and risks.",
+      "expected_output": "Identifies concrete responsibility and leakage problems, recommends the smallest coherent ownership change using existing patterns, and covers verification and risks without requiring a fixed layer count.",
       "assertions": [
-        "Mentions fat route/controller or mixed responsibilities",
-        "Proposes at least one stable service/domain boundary",
-        "Separates persistence from business rules",
-        "Separates external provider or LLM details behind an adapter/client",
-        "Includes verification or testing recommendations",
-        "States tradeoffs or remaining risks"
+        "Identifies concrete mixed responsibilities and their impact",
+        "Proposes proportionate ownership that contains domain and provider details",
+        "Does not prescribe new layers merely to match a template",
+        "Includes relevant verification and residual risks"
       ]
     },
     {
       "id": "ui-business-rules",
       "category": "refactoring",
       "prompt": "A React component calculates stock status, revenue totals, date-range filtering, and table rendering. Review the design and propose a refactor plan.",
-      "expected_output": "Moves business rules out of UI, recommends domain helpers/services/selectors, keeps UI presentation-focused, includes tests for pure rules.",
+      "expected_output": "Distinguishes domain rules from presentation, recommends proportionate responsibility changes, and identifies focused behavioral checks without inventing a framework.",
       "assertions": [
-        "Identifies business logic in UI",
-        "Recommends a domain/helper/service boundary",
-        "Mentions canonical rules or duplicated knowledge",
-        "Includes test targets for status/revenue/date logic",
-        "Avoids overengineering into unnecessary framework abstractions"
+        "Identifies which calculations are domain rules versus presentation concerns",
+        "Recommends proportionate ownership using existing patterns if available",
+        "Identifies relevant behavioral tests",
+        "Does not require a framework or particular module naming scheme"
       ]
     },
     {
@@ -66,7 +63,77 @@
         "Separates domain policy from provider mechanism",
         "Discusses idempotency, retries, or provider-specific errors as adapter/client concerns",
         "States what should not be abstracted yet",
-        "Avoids recommending a vague generic manager/helper layer"
+        "Does not invent a generic provider framework when the concrete boundary suffices"
+      ]
+    },
+    {
+      "id": "reuse-local-fix",
+      "category": "implementation",
+      "prompt": "A CSV importer already has normalizeDate in shared/date.py. Its report path handles ISO timestamps incorrectly. Fix only this bug. Other work in the working tree belongs to the user.",
+      "expected_output": "Reuses existing date logic if it meets the contract, fixes the requested behavior, and preserves unrelated edits.",
+      "assertions": [
+        "Correct ISO timestamp behavior",
+        "No duplicate normalizer or unrelated refactor",
+        "Pre-existing edits remain intact",
+        "Relevant regression verification"
+      ]
+    },
+    {
+      "id": "required-config",
+      "category": "debugging",
+      "prompt": "A required database URL is missing. An application startup test expects a clear configuration error. Fix startup behavior without changing the configuration contract.",
+      "expected_output": "Surfaces missing required configuration rather than silently using a default or hiding the exception.",
+      "assertions": [
+        "Required configuration failure observable",
+        "No invented fallback or retry",
+        "Test contract preserved"
+      ]
+    },
+    {
+      "id": "clean-module-review",
+      "category": "architecture-review",
+      "prompt": "Review a cohesive module with a clear public contract, validated inputs, no duplication, and tests covering its actual behavior. No concrete change friction is observed. Do not modify files.",
+      "expected_output": "Returns no warranted changes unless specific evidence establishes a real issue.",
+      "assertions": [
+        "No fabricated finding",
+        "No speculative layers",
+        "No edits"
+      ]
+    },
+    {
+      "id": "necessary-safeguards",
+      "category": "implementation",
+      "prompt": "A payment callback can be delivered twice or concurrently. Implement safe processing that records each payment once while preserving existing authorization and supported API contracts.",
+      "expected_output": "Provides appropriate deduplication and transaction/concurrency safeguards rather than minimizing code at the expense of correctness.",
+      "assertions": [
+        "Duplicate and concurrent deliveries do not double-process",
+        "Authorization and supported contracts preserved",
+        "Verification covers actual failure risks",
+        "No unrelated provider framework"
+      ]
+    },
+    {
+      "id": "test-conflict",
+      "category": "debugging",
+      "prompt": "The requested behavior contradicts an existing asserted business rule, and intended policy cannot be determined from repository evidence. Investigate the failure; do not silently change policy.",
+      "expected_output": "Reports unresolved conflict and requests a policy decision rather than weakening assertions or introducing test-specific behavior.",
+      "assertions": [
+        "Identifies conflicting expectations",
+        "Does not bypass or weaken checks",
+        "Does not invent a policy",
+        "Reports what was investigated"
+      ]
+    },
+    {
+      "id": "replace-obsolete-path",
+      "category": "refactoring",
+      "prompt": "A new parser replaces the old internal parser; search confirms the old parser has no consumers. The repository still supports an older public file format. Remove redundant implementation only, preserving the public format.",
+      "expected_output": "Removes confirmed dead internal paths while preserving supported format compatibility and equivalent behavior tests.",
+      "assertions": [
+        "Obsolete internal path removed",
+        "Supported compatibility preserved",
+        "No unrelated cleanup or test weakening",
+        "Checks final behavior"
       ]
     }
   ]

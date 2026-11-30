@@ -1,22 +1,9 @@
 # Evals
 
-These eval files are lightweight fixtures for checking whether the skill triggers on the right prompts and whether outputs contain the expected engineering reasoning. They are package-level checks, not a benchmark of model quality.
+These are prompt and rubric fixtures, not executable benchmark repositories or evidence of improved agent performance. `trigger-queries.json` describes expected routing; `evals.json` describes behavior and review criteria.
 
-They are intentionally tool-agnostic. Adapt them to the eval harness used by your preferred agent platform.
+For a lightweight development comparison, select six representative tasks (including a necessary-safeguards task, a no-op review, and an ordinary fix). Instantiate realistic repository snapshots and behavioral checks. Compare no skill, v1.1.0 (commit `8378c348a191f14a943a271955a877ed97a9b698`), and v1.2.0 with the same model, settings, tools, prompts and starting state. Run twice per task and condition (36 sessions). Keep the optional snippet absent across arms if measuring the skill alone; label any combined-package or snippet-only comparison separately.
 
-## Files
+Review every diff and outcome. Evaluate correctness and regressions first, then safety, scope, justified complexity, and efficiency. File/line counts and token use are diagnostic signals, not automatic quality scores. Keep hidden evaluator tests separate from editable repository tests; legitimate test maintenance is allowed. Record failures and infrastructure blockers separately, investigate correctness drops, and rerun ambiguous cases without mixing follow-up runs into the initial comparison.
 
-- `trigger-queries.json`: prompts that should or should not activate the skill.
-- `evals.json`: scenario-based quality checks for architecture review, refactoring, debugging, and test planning.
-
-## How to use
-
-1. Run each prompt without the skill and with the skill.
-2. Compare whether the skill improves specificity, boundary reasoning, test planning, and honesty about risks.
-3. Update `SKILL.md` and references when an eval reveals unclear routing or weak output.
-
-Do not claim the skill improves results until you have run real comparisons.
-
-## Version 1.1.0 additions
-
-The eval set includes a provider-boundary case to check whether the skill keeps design behavior after splitting long material into smaller references. The response should reason about information hiding, change amplification, policy/mechanism separation, and what should remain unabstracted.
+This is a development benchmark, not a statistical performance claim. No live comparison has been run for v1.2.0.

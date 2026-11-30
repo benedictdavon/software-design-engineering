@@ -70,5 +70,11 @@
     "query": "Correct the obvious misspelled local variable in this single function.",
     "should_trigger": false,
     "reason": "Routine local edit; optional engineering defaults apply if installed."
+  },
+  {
+    "id": "plain-pr-review",
+    "query": "Review this pull request.",
+    "should_trigger": true,
+    "reason": "Generic code review without architecture wording should still activate the skill."
   }
 ]

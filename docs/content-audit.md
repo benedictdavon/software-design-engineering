@@ -1,6 +1,6 @@
 # Content Audit
 
-This document records how the original uploaded skill package was prepared for this GitHub repository.
+This historical document records how the original uploaded skill package was prepared for this GitHub repository (v1.0–v1.1). For the current v1.2 instruction design, see [Prompt Design Notes](prompt-design-notes.md).
 
 ## Source package findings
 

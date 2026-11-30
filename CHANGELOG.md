@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0 - 2026-11-30
+
+Minimal sufficient engineering and scope discipline.
+
+- Condensed the core skill and reconciled optional always-on defaults with standalone guardrails.
+- Made architecture layers and explicit design comparisons conditional; qualified the deletion test and abstraction criteria.
+- Added safeguards for scope and mode, visible recovery, test integrity, user changes, and stopping after proportionate verification.
+- Expanded agent-specific anti-patterns and consolidated reporting guidance.
+- Updated evaluation fixtures to cover restraint and necessary complexity; documented a small comparative evaluation. Behavioral results have not been measured.
+
 ## 1.1.0 - 2026-06-18
 
 Reference-routing update for the installable skill.

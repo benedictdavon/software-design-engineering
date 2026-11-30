@@ -86,6 +86,14 @@ def main() -> int:
         if not (ROOT / ref).is_file():
             fail(f"Missing linked reference: {ref}")
 
+    guardrails = re.search(r"^## Core guardrails\n\n((?:- .*\n)+)", skill_text, re.MULTILINE)
+    snippet_text = (ROOT / "assets/AGENTS-snippet.md").read_text(encoding="utf-8")
+    snippet_bullets = re.search(r"^((?:- .*\n)+)", snippet_text, re.MULTILINE)
+    if not guardrails or not snippet_bullets:
+        fail("Could not find guardrail bullets in SKILL.md or assets/AGENTS-snippet.md")
+    if guardrails.group(1) != snippet_bullets.group(1):
+        fail("assets/AGENTS-snippet.md guardrails must match SKILL.md Core guardrails")
+
     try:
         evals = json.loads((ROOT / "evals/evals.json").read_text(encoding="utf-8"))
         triggers = json.loads((ROOT / "evals/trigger-queries.json").read_text(encoding="utf-8"))

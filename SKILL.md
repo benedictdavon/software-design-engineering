@@ -38,7 +38,7 @@ Deliver correct, maintainable software with minimal accidental complexity. Simpl
 1. **Orient.** Identify the requested mode, outcome, relevant constraints, and risks. Read applicable repository guidance, inspect affected code and existing patterns, and identify a verification path. State assumptions when safe to proceed; ask only when a material decision cannot be resolved from available evidence.
 2. **Decide.** Choose the simplest durable approach. Use the engineering judgment above and relevant references. For reviews, ground findings in concrete code, failure modes, or change friction; recommend no change when justified.
 3. **Act within scope.** Implement only when authorized. For debugging, distinguish hypotheses from confirmed causes and verify the fix rather than masking the symptom. For reviews or plans, return findings or recommendations without changing project files.
-4. **Check and finish.** For substantial implementation changes, perform one bounded subtraction pass on your own edits, then verify final behavior. Do not turn this into another refactoring project. Report actual checks, material tradeoffs, and remaining risks; stop.
+4. **Check and finish.** Do the self-review once and keep it bounded; it is not another refactoring project. Then verify final behavior, report actual checks, material tradeoffs, and remaining risks, and stop.
 
 ## References
 

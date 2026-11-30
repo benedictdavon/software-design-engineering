@@ -24,11 +24,11 @@ Utility/module:
   narrow reusable logic with stable inputs and outputs
 ```
 
-These names are defaults. Adapt to the codebase's existing conventions.
+These are examples of responsibility ownership, not a required stack of layers. A cohesive module may own several responsibilities. Add a separate layer, repository, DTO, or adapter only to solve an identified ownership, leakage, invariant, or substitution problem. Follow existing conventions rather than creating parallel architecture.
 
 ## Thin route rule
 
-Routes and controllers should usually:
+Where routes/controllers exist and orchestration is substantial, they should usually:
 
 1. parse the request
 2. validate the input

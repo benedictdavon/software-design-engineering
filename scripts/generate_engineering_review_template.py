@@ -18,46 +18,30 @@ def build_template(today: str) -> str:
 
 Date: {today}
 
-## 1. Change Summary
+Omit sections that do not contribute to the requested review. No change needed is a valid result.
 
-- What changed:
-- Files/modules touched:
-- User-facing impact:
+## Summary
 
-## 2. Design Rationale
+- Requested outcome and scope:
+- Verdict:
 
-- Real problem/bottleneck:
-- Alternatives considered:
-- Chosen design:
-- Why this design is simpler or more durable:
+## Findings (if any)
 
-## 3. Complexity Review
+- Evidence and location:
+- Impact:
+- Smallest durable remedy:
 
-- Change amplification risk:
-- Cognitive load risk:
-- Hidden dependency risk:
-- Information leakage risk:
-- Duplicated knowledge risk:
+## Design considerations (if material)
 
-## 4. Boundary Review
+- Recommendation and rationale:
+- Alternatives or tradeoffs:
+- Justification for material complexity:
 
-- UI/component boundary:
-- API/controller/route boundary:
-- Service/domain boundary:
-- Repository/data-access boundary:
-- Integration/client boundary:
+## Verification and remaining risk
 
-## 5. Testing and Verification
-
-- Tests added/updated:
-- Commands run:
-- Edge cases checked:
-- Untested risks:
-
-## 6. Remaining Risks
-
-- Known limitations:
-- Follow-up recommendations:
+- Checks actually run and results:
+- Checks not run or unresolved conflicts:
+- Remaining risks:
 """
 
 

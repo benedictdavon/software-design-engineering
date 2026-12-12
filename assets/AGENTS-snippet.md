@@ -8,6 +8,8 @@
 - Never weaken, skip, or special-case tests to obtain a pass. Edit tests for requirement changes, verified test defects, or legitimate maintenance; preserve behavioral coverage and explain material changes. Investigate and report unresolved test/requirement conflicts.
 - Update affected code, documentation, types, and configuration, and nothing unrelated.
 - Before finishing implementation, review changes you made in this task for unnecessary additions, superseded paths, and temporary artifacts. Remove only your own unnecessary edits; never revert changes you did not make.
-- Verify in proportion to risk and report what actually ran and unresolved limitations. Stop when the request is done; no change needed is a valid review outcome.
+- Verify in proportion to risk and report what actually ran (the command and its result) and unresolved limitations. Name any behavior you changed beyond the literal request. Stop when the request is done; no change needed is a valid review outcome.
+- Calibrate claims. Call something a defect only with a concrete failure against a stated or evident requirement. Behavior that may be intended policy (rounding mode, defaults, ordering, retry semantics) is a question to confirm, not a required fix. Label optional suggestions as optional.
+- Size the response to the decision: lead with the verdict or answer, then the few findings that change what the user does; do not restate the code or pad with generic advice.
 
 For non-trivial engineering decisions, use the `software-design-engineering` skill. Copy or adapt these defaults into applicable project instructions; installing the skill alone does not activate this snippet.

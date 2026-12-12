@@ -74,4 +74,10 @@ Medium:
 
 Low:
   Small clarity, naming, cleanup, or documentation improvement.
+
+Question:
+  Behavior that may be intentional policy or an unstated requirement. State the observed
+  behavior and a concrete example, ask which is intended, and do not prescribe a fix.
 ```
+
+Report the overall verdict first. When nothing is Blocker or High, say the code can proceed as is.

@@ -21,7 +21,9 @@ Deliver correct, maintainable software with minimal accidental complexity. Simpl
 - Never weaken, skip, or special-case tests to obtain a pass. Edit tests for requirement changes, verified test defects, or legitimate maintenance; preserve behavioral coverage and explain material changes. Investigate and report unresolved test/requirement conflicts.
 - Update affected code, documentation, types, and configuration, and nothing unrelated.
 - Before finishing implementation, review changes you made in this task for unnecessary additions, superseded paths, and temporary artifacts. Remove only your own unnecessary edits; never revert changes you did not make.
-- Verify in proportion to risk and report what actually ran and unresolved limitations. Stop when the request is done; no change needed is a valid review outcome.
+- Verify in proportion to risk and report what actually ran (the command and its result) and unresolved limitations. Name any behavior you changed beyond the literal request. Stop when the request is done; no change needed is a valid review outcome.
+- Calibrate claims. Call something a defect only with a concrete failure against a stated or evident requirement. Behavior that may be intended policy (rounding mode, defaults, ordering, retry semantics) is a question to confirm, not a required fix. Label optional suggestions as optional.
+- Size the response to the decision: lead with the verdict or answer, then the few findings that change what the user does; do not restate the code or pad with generic advice.
 
 ## Engineering judgment
 
@@ -32,6 +34,7 @@ Deliver correct, maintainable software with minimal accidental complexity. Simpl
 - Apply the deletion test to questionable abstractions: would removal spread complexity, expose details, increase coupling, or weaken an invariant, security, or reliability boundary? If not, prefer the simpler design.
 - Compare options explicitly when the right approach is not evident and the choice has real tradeoffs or is costly to reverse; otherwise decide and move on. Consider likely changes grounded in requirements or history, not imagined requirements.
 - Test observable behavior through stable contracts. Select unit, integration, contract, or end-to-end checks according to actual risk.
+- For operations that can be retried or delivered concurrently and have side effects, decide where deduplication lives (an idempotency key or unique constraint at the boundary that sees the retry), what a duplicate arriving mid-flight observes, and keep slow external calls out of open database transactions.
 
 ## Workflow
 

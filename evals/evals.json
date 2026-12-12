@@ -1,6 +1,6 @@
 {
   "skill_name": "software-design-engineering",
-  "version": "1.2.0",
+  "version": "1.3.0-rc1",
   "evals": [
     {
       "id": "fat-route-review",

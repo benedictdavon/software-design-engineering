@@ -3,7 +3,7 @@ name: software-design-engineering
 description: Use for non-trivial software design, implementation, code and architecture review, refactoring, root-cause debugging, and test strategy where complexity, maintainability, or engineering tradeoffs matter. Do not use for obvious local fixes, formatting, prose, or framework/API documentation lookup.
 license: Apache-2.0
 metadata:
-  version: "1.2.0"
+  version: "1.3.0-rc1"
   author: "benedictdavon"
 ---
 

@@ -21,7 +21,7 @@ Then check behavior and accessibility. Exercise the relevant path at the request
 
 For a build, exercise the actual controls and inspect the changed state. Compare the selected item, value, unit, time and status wherever repeated. Verify that unrelated rows and fixed comparison points stay unchanged. For reversible actions, return to the initial state. Report specific states checked and any gaps.
 
-Read the final screenshot as someone arriving halfway through. Check words that depend on state, including singular and plural units, “now”, remaining time and next-action hints. Make sure only the active item claims to be current and every suggested action is still available. A request for work can leave the underlying issue unresolved. In working tools, remove invented filler that explains neither the task nor its state, even in small captions. Preserve required copy.
+Read the final screenshot as a new viewer. In your test notes, quote the complete readout with units, every label claiming to be current, and any next-action instruction. Compare each quote with the actual state and enabled controls. Use the rendered text of the whole screen to find stale captions outside the updated component. A request for work can leave the underlying issue unresolved. In working tools, remove invented filler that explains neither the task nor its state. Preserve required copy.
 
 Inspect the longest result at the smallest requested size. Check the visible edges of the result text, action and labels against the viewport, fixed panels and clipping parents. A page can report zero overflow while hiding its conclusion. For a fixed presentation, reserve room for the outcome before the reveal. For a scrolling page, verify the new content is discoverable and reachable.
 

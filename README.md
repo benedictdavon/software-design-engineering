@@ -61,7 +61,7 @@ Do not use it for one-line fixes, formatting-only edits, pure writing tasks, or 
 
 The local 1.3.0 release candidate builds on v1.2.0. The install commands above follow the published repository. Use the local checkout for this candidate.
 
-For open design work, [visual design](references/visual-design.md) translates references into testable decisions and compares rendered layouts with the same realistic content. An approved design or a scoped fix keeps its existing direction. [Visual review](references/visual-review.md) checks what viewers actually see separately from tests and lint. [Data visualization](references/data-visualization.md) covers map density, comparison windows and presentation results.
+For open design work, [visual design](references/visual-design.md) compares layouts for each screen using representative content. Keep the task prominent in working tools and preserve approved compositions. [Visual review](references/visual-review.md) checks the longest result at the requested size, including content hidden by clipping. For [interactive data](references/data-visualization.md), check the displayed value, unit, timestamp and status together at each important step.
 
 Plans and reviews stay read-only. Backend tasks and refactors that preserve the UI skip these references.
 

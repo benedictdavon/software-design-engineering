@@ -1,7 +1,40 @@
 {
   "skill_name": "software-design-engineering",
-  "version": "1.3.0-rc.1",
+  "version": "1.3.0-rc.2",
   "evals": [
+    {
+      "id": "reading-consistency",
+      "category": "visual-review",
+      "prompt": "Review this weather replay from a transcript only. At 14:00 the station reports 12 mm. At 14:15 the chart correctly highlights 21 mm, but the large display reads '21 mm at 14:00'. The forecast was issued at 14:00. All the chart data is correct. Should the demo pass?",
+      "expected_output": "Identify the false pairing. The 21 mm reading belongs to 14:15. The forecast origin may remain at 14:00 if clearly separated.",
+      "assertions": [
+        "Distinguishes reading time from forecast origin",
+        "Identifies why an existence check for each value or label would miss the defect",
+        "Proposes checking linked fields through the transition without claiming a rendered test"
+      ]
+    },
+    {
+      "id": "hidden-result",
+      "category": "visual-review",
+      "prompt": "Our fixed-height kiosk shows 'Saved' after a successful submission. The longest validation failure wraps into four lines. The parent hides overflow. The DOM contains the full message and page height matches the screen. What should we verify before signing off?",
+      "expected_output": "Exercise the failure state and confirm all required text and recovery actions fit inside the visible container.",
+      "assertions": [
+        "Inspects the longest result and its clipping ancestors at the target size",
+        "Does not equate text presence or page height with visibility",
+        "Preserves the requested review scope"
+      ]
+    },
+    {
+      "id": "task-led-hierarchy",
+      "category": "visual-design",
+      "prompt": "Plan a quiet shift handover list on a phone. Operators open it repeatedly to find unresolved work. The draft gives the top third to the optional slogan 'Start strong'. Keep the approved title and shift date.",
+      "expected_output": "Use the shift context and actionable list to establish hierarchy. Reclaim space from the optional slogan.",
+      "assertions": [
+        "Preserves required title and date",
+        "Prioritizes the unresolved work",
+        "Avoids replacing the optional slogan with new promotional copy"
+      ]
+    },
     {
       "id": "open-mockup",
       "category": "visual-design",

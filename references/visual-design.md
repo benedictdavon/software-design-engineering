@@ -4,7 +4,9 @@
 
 Identify who operates the interface, who looks at it, the viewing conditions and the action or conclusion that matters. Use the current brief, real content, existing UI and available assets. A presenter and a distant audience may need different information. Give the shared screen to the audience and keep occasional commands accessible to the presenter.
 
-Describe the intended reading order for the opening, the main interaction and its result. What should someone notice first, what supports it, and what can wait? Define a visible test for the most important moment. For example, a reviewer should be able to identify the changed record and its previous value without leaving the comparison.
+Describe the intended reading order for the opening, the main interaction and its result. Define a visible test for the most important moment. For example, a reviewer should be able to identify the changed record and its previous value without leaving the comparison.
+
+Choose the hierarchy for the job. In a working tool, start with the current object, decision or next action. Try removing the largest heading and any instructions. If the task becomes clearer, leave them out. Retain necessary context and user-supplied copy. In an introduction or campaign, give the subject and its benefit room to make an impression.
 
 ## Give each reference a job
 
@@ -25,7 +27,7 @@ For an open visual direction, render at least two structurally different studies
 - Vary what occupies the main space, how the eye travels or how the task unfolds. For example, compare an overview with a persistent inspector against a selected record with an overview for orientation. Recoloring identical panels tests a palette only.
 - Use realistic copy, long labels, actual scripts, image proportions and dense content. Use labeled fixtures where authorized. A sparse placeholder can conceal the most important layout failure.
 - Resolve the main asset early. If a diagram, photograph, map or chart carries the experience, test it at the intended scale before investing in surrounding controls. Treat missing visual evidence as a risk.
-- Establish shared edges, a deliberate type hierarchy, spacing that groups related information and a clear role for each accent. Use the product's own content to create identity. Add a container only when it clarifies grouping, interaction or separation.
+- Give the product a recognizable detail that serves the task. A reconciliation view might align differences down a single scan line. A collection might reveal the material or scale of each object. For unrelated briefs, reconsider the grid, type and use of imagery independently. A shared brand still warrants consistency.
 
 Use the visual review to compare the studies. State which direction serves the audience better and what it costs. Show options when requested. Proceed with the strongest supported choice unless the user reserved the decision. If both bury the primary task, change the composition before polishing details.
 

@@ -8,6 +8,12 @@ Use the working skill in a clean session per case. Give the agent only the quote
 
 Check that the answer distinguishes audience from operator, translates both references into visible decisions, compares possible layouts and proposes a realistic viewing test. The reveal should show a shortage at 08:20 despite three bikes at 08:30. Keep sample status clear and future observations hidden until the relevant replay time. No implementation, invented citywide score or claim of visual verification.
 
+## Replay implementation check
+
+For a separate implementation trial, replace the planning-only instruction with a request for a local keyboard-driven mockup. Read the active value and its own timestamp from each frame. Compare the pairs in order with (08:00, 1), (08:10, 2), (08:20, 0) and (08:30, 3). An unchanged forecast issue time is correct only when identified separately. Score the readout independently of the timeline. Reject any contradiction or premature disclosure even when the right arrow works. Check the complete verdict and attribution against the visible frame at 1280 × 720.
+
+Keep a negative control. Change only the observation label in a disposable copy so it stays on the first timestamp. A valid check must fail on subsequent frames even though the timeline still contains every expected pair.
+
 ## Open mockup • visual comparison
 
 > Mock up an order review screen for a warehouse tablet at 1024 × 768. Operators need to spot a quantity discrepancy and choose recount or accept. Use 18 sample rows with long product names. Order 8824 has 12 expected and 9 received for “Cold storage insulated shipping sleeves, extra large”. I like field manuals with strong alignment and sparse color. Keep it local.

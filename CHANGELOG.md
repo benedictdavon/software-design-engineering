@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0-rc.2 — local candidate
+
+- Keep changing values, timestamps, units and status tied to the selected observation. Verify the displayed combinations through the interaction and inspect the longest result for clipping.
+- Prioritize the working task over promotional headings and evaluate each independent screen on its own brief.
+- Added evaluation cases for contradictory readings, fixed-viewport reveals and competing headlines.
+
 ## 1.3.0-rc.1 — local candidate
 
 - Integrated visual design, rendered critique and data presentation guidance into the v1.2.0 workflow. The existing engineering guardrails and optional defaults remain unchanged.

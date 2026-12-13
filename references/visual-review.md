@@ -17,6 +17,12 @@ First judge the composition without relying on the implementation rationale or a
 
 Then check behavior and accessibility. Exercise the relevant path at the requested sizes with representative content. Inspect focus, keyboard and pointer access, contrast, zoom, clipping, scrolling and reduced motion where applicable. Include meaningful loading, empty, error or extreme states when they can alter the design. Record which checks actually ran.
 
+## Check the result after interaction
+
+For a build, exercise the actual controls and inspect the changed state. Compare the selected item, value, unit, time and status wherever repeated. Verify that unrelated rows and fixed comparison points stay unchanged. For reversible actions, return to the initial state. Report specific states checked and any gaps.
+
+Inspect the longest result at the smallest requested size. Check the visible edges of the result text, action and labels against the viewport, fixed panels and clipping parents. A page can report zero overflow while hiding its conclusion. For a fixed presentation, reserve room for the outcome before the reveal. For a scrolling page, verify the new content is discoverable and reachable.
+
 ## Decide whether to revise
 
 Prioritize failures that obscure the primary action, distort evidence or make the result unreadable. A passed build, contrast scan or checklist cannot settle these questions. A familiar layout is appropriate when it supports the task.

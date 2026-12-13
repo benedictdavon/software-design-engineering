@@ -13,7 +13,11 @@ Name the comparison, unit, time window and population. Pick the encoding for the
 
 ## Stage the evidence
 
-For a presentation, rehearse one continuous example through the initial state, intervention or forecast, and result. Make the important change visible from the intended distance. Keep the selected object, comparison baseline and relevant time anchored. Let the result take priority over presenter controls when it arrives.
+For a presentation, distinguish the operator from the audience. Rehearse one continuous example through the initial state, intervention or forecast, and result. Keep the selected object and comparison baseline identifiable. Make the result legible from the intended distance.
+
+Bind the primary reading, its timestamp, units and highlighted mark to one observation. If the issue time stays fixed, label it separately as the forecast origin. A changing value beside a hard-coded time makes a false claim even when the chart is correct.
+
+Before testing, write down the expected pairs of times and values from the input. Step through a short replay in full, or sample boundaries and reversals for a long one. Read the primary label as a sentence at each step and compare it to the expected pair. Cross-check the timeline and outcome. Finding both strings somewhere on the page is insufficient.
 
 Compare a forecast with the correct observation window and distinguish the issue time from the replay clock. Identify eligible cases, exclusions, misses and unknown outcomes where they affect interpretation. Keep hidden future evidence out of earlier views, including charts and tooltips. Explicitly label any authorized early reveal.
 

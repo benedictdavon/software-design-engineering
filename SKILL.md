@@ -3,7 +3,7 @@ name: software-design-engineering
 description: Use for non-trivial software design, implementation, code review, architecture review, refactoring, root-cause debugging and test strategy. Also use for product UI design, mockups, redesigns and visual critiques of interfaces, interactive visualizations and demo websites. Do not use for obvious local fixes, formatting, prose or framework/API documentation lookup.
 license: Apache-2.0
 metadata:
-  version: "1.3.0-rc.1"
+  version: "1.3.0-rc.2"
   author: "benedictdavon"
 ---
 
@@ -37,10 +37,10 @@ Deliver correct, maintainable software with minimal accidental complexity. Simpl
 
 Apply this section only when the task involves visual judgment. Skip it for engineering-only work, including behavior-preserving UI refactors.
 
-- **Open design or redesign.** Use [visual design](references/visual-design.md) to translate the brief and references into an intended reading order. Before building out the interface, compare at least two structurally different rendered layouts with the same realistic content and target viewport. Respect requests for one direction. For a plan, describe alternatives and tests without building them.
+- **Open design or redesign.** Use [visual design](references/visual-design.md) to translate the brief into a reading order. For each independent surface, compare two different rendered compositions at the same size and density before committing. Respect requests for one direction. For plans, describe the comparison. In working tools, give the task itself priority over slogans and decorative copy.
 - **Approved designs and scoped refinements.** Preserve the specified composition and design system. Verify the affected states without reopening unrelated choices.
-- **Evidence and demos.** Use [data visualization](references/data-visualization.md) for density, geographic context and change over time. Distinguish operator from audience and make the conclusion legible in the final frame.
-- **Visual review.** Use [visual review](references/visual-review.md) for critiques, choosing a direction and checking the result. If every option hides the main task, reconsider the composition. Inspect the actual render separately from functional checks. When rendering is unavailable, report what remains unverified and keep visual recommendations provisional.
+- **Evidence and demos.** Use [data visualization](references/data-visualization.md) for density, location and change over time. Derive every displayed value, unit, timestamp and status from the same selected record. Keep the original comparison point distinct.
+- **Visual review.** Use [visual review](references/visual-review.md) to compare and verify renders. Exercise the key path. At each meaningful step, check the displayed values and labels together against the source. Inspect the longest result at the target size. Fix contradictions or clipped evidence before polishing. If rendering is unavailable, mark visual conclusions provisional.
 
 Keep critiques and plans read-only. A mockup request authorizes the mockup, with product implementation and publication left to the user's scope. Use specialist tools only where needed.
 

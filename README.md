@@ -144,6 +144,7 @@ software-design-engineering/
 |   |-- visual-design.md
 |   `-- visual-review.md
 `-- scripts/
+    |-- check_frame.js
     |-- generate_engineering_review_template.py
     `-- validate_skill.py
 ```
@@ -176,6 +177,8 @@ The validator checks required files, frontmatter, line-count budgets, reference 
 The validator checks package structure and fixture integrity. Assess actual model behavior separately with the [development evaluation plan](evals/README.md) and [visual workflow cases](evals/visual-workflow.md).
 
 ## Safety
+
+The optional [frame checker](scripts/check_frame.js) uses browser APIs to read text geometry in the current document. It returns coordinates and clipping flags, makes no network calls and leaves the page unchanged. See [visual review](references/visual-review.md) for use and limits.
 
 The included Python scripts are local-only and standard-library-only. They do not access the network. The template generator writes a Markdown review template to stdout or to a user-provided output path.
 

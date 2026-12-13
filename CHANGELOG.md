@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0-rc.3 — local candidate
+
+- Added a read-only browser check for text outside fixed viewports or clipped by a parent. Run it on the initial and longest rendered states, then check the screenshot.
+
 ## 1.3.0-rc.2 — local candidate
 
 - Keep changing values, timestamps, units and status tied to the selected observation. Verify the displayed combinations through the interaction and inspect the longest result for clipping.

@@ -3,7 +3,7 @@ name: software-design-engineering
 description: Use for non-trivial software design, implementation, code review, architecture review, refactoring, root-cause debugging and test strategy. Also use for product UI design, mockups, redesigns and visual critiques of interfaces, interactive visualizations and demo websites. Do not use for obvious local fixes, formatting, prose or framework/API documentation lookup.
 license: Apache-2.0
 metadata:
-  version: "1.3.0-rc.2"
+  version: "1.3.0-rc.3"
   author: "benedictdavon"
 ---
 
@@ -40,7 +40,7 @@ Apply this section only when the task involves visual judgment. Skip it for engi
 - **Open design or redesign.** Use [visual design](references/visual-design.md) to translate the brief into a reading order. For each independent surface, compare two different rendered compositions at the same size and density before committing. Respect requests for one direction. For plans, describe the comparison. In working tools, give the task itself priority over slogans and decorative copy.
 - **Approved designs and scoped refinements.** Preserve the specified composition and design system. Verify the affected states without reopening unrelated choices.
 - **Evidence and demos.** Use [data visualization](references/data-visualization.md) for density, location and change over time. Derive every displayed value, unit, timestamp and status from the same selected record. Keep the original comparison point distinct.
-- **Visual review.** Use [visual review](references/visual-review.md) to compare and verify renders. Exercise the key path. At each meaningful step, check the displayed values and labels together against the source. Inspect the longest result at the target size. Fix contradictions or clipped evidence before polishing. If rendering is unavailable, mark visual conclusions provisional.
+- **Visual review.** Use [visual review](references/visual-review.md) to compare and verify renders. Exercise the key path. At each meaningful step, check displayed values and labels together against the source. For fixed screens, check the longest result with the [frame checker](scripts/check_frame.js) when available and inspect its screenshot. Fix contradictions or clipped evidence before polishing. If rendering is unavailable, mark visual conclusions provisional.
 
 Keep critiques and plans read-only. A mockup request authorizes the mockup, with product implementation and publication left to the user's scope. Use specialist tools only where needed.
 

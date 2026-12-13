@@ -17,6 +17,7 @@ REQUIRED_FILES = [
     "README.md",
     "LICENSE",
     "agents/openai.yaml",
+    "scripts/check_frame.js",
     "assets/AGENTS-snippet.md",
     "evals/README.md",
     "references/boundaries.md",

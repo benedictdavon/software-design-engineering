@@ -23,6 +23,18 @@ For a build, exercise the actual controls and inspect the changed state. Compare
 
 Inspect the longest result at the smallest requested size. Check the visible edges of the result text, action and labels against the viewport, fixed panels and clipping parents. A page can report zero overflow while hiding its conclusion. For a fixed presentation, reserve room for the outcome before the reveal. For a scrolling page, verify the new content is discoverable and reachable.
 
+For a fixed-size web view with an authorized browser test runner, evaluate the bundled [frame checker](../scripts/check_frame.js) after the first render and after the longest reveal. For example, in Playwright with Node, pass the skill directory as `skillDir` and use the existing page.
+
+```js
+await page.evaluate(() => document.fonts.ready.then(() => true))
+const { readFileSync } = await import("node:fs")
+const { join } = await import("node:path")
+const result = await page.evaluate(readFileSync(join(skillDir, "scripts/check_frame.js"), "utf8"))
+console.log(result)
+```
+
+Match the flagged coordinates to the screenshot. Confirm essential content is actually visible. Intentionally offscreen text can be flagged. Missing elements, overlays, canvas drawings, nested documents and visual quality need direct inspection. For scrolling pages, inspect the reachable content instead of requiring everything above the fold. Keep the check in the test environment.
+
 ## Decide whether to revise
 
 Prioritize failures that obscure the primary action, distort evidence or make the result unreadable. A passed build, contrast scan or checklist cannot settle these questions. A familiar layout is appropriate when it supports the task.

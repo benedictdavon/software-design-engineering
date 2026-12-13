@@ -12,10 +12,10 @@ Use GitHub's private security advisory flow if it is enabled for the repository.
 
 This skill is mostly instruction content. The included scripts:
 
-- use only the Python standard library
+- use the Python standard library or native browser APIs
 - do not access the network
 - do not execute shell commands
-- do not read secrets
+- inspect text geometry locally for frame checks without returning page text
 - write output only when the user supplies an output path
 
 Review script changes carefully before release.

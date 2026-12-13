@@ -1,0 +1,28 @@
+# Reviewing a rendered interface
+
+Inspect the actual output in its intended context. A supplied screenshot supports conclusions about that frame. Interactions, off-screen states and other sizes require their own evidence. For a critique, stay read-only and use the evidence available.
+
+## Inspect in two passes
+
+First judge the composition without relying on the implementation rationale or automated scores. Compare alternatives at the same scale and with identical content. For an approved design, compare the implementation directly against it.
+
+| Question | Evidence to look for | If it fails |
+| --- | --- | --- |
+| What attracts attention first? | At a glance or reduced scale, the intended subject or action dominates | Reduce competing chrome, move supporting details or redistribute space |
+| Can the viewer follow the task? | Related information stays together and the next action is recognizable | Regroup the sequence or expose the missing decision |
+| Does the design fit this product? | The main content, labels and interactions reflect the actual task | Replace interchangeable filler with useful domain evidence |
+| Does the chosen reference survive? | Specific relationships such as scale, alignment, cropping or timing match the intended principle | Correct the relationship before adding decoration |
+| Can someone read the key state? | At intended size, dense labels, long names, units, focus and outcomes remain clear | Change placement or information priority before shrinking type |
+| Does the result explain the change? | Selection, time and context remain identifiable before and after | Maintain a stable anchor and emphasize what changed |
+
+Then check behavior and accessibility. Exercise the relevant path at the requested sizes with representative content. Inspect focus, keyboard and pointer access, contrast, zoom, clipping, scrolling and reduced motion where applicable. Include meaningful loading, empty, error or extreme states when they can alter the design. Record which checks actually ran.
+
+## Decide whether to revise
+
+Prioritize failures that obscure the primary action, distort evidence or make the result unreadable. A passed build, contrast scan or checklist cannot settle these questions. A familiar layout is appropriate when it supports the task.
+
+- If every option has the same failure, reconsider the shared assumption. For instance, if a persistent inspector obscures a comparison, test an inline expansion or a separate detail state.
+- If the composition works, fix local defects in type, spacing, labels or feedback. During implementation, render the same case again to verify the change. Stop once the task is legible and the relevant constraints hold.
+- In a critique, identify the affected state and visible symptom, explain its impact and propose a specific correction and retest. Avoid generic style preferences and invented precision.
+
+Report the strongest evidence concisely. For a build, include the chosen direction, important tradeoff, actual views inspected and any unresolved limitation. For a review, lead with the highest-impact finding. Distinguish a simulated viewing distance from a physical projector test. If you cannot view a render, identify source-based hypotheses and leave visual quality unverified.

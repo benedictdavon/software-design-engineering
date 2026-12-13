@@ -1,7 +1,40 @@
 {
   "skill_name": "software-design-engineering",
-  "version": "1.2.0",
+  "version": "1.3.0-rc.1",
   "evals": [
+    {
+      "id": "open-mockup",
+      "category": "visual-design",
+      "prompt": "Mock up a 1024 × 768 receiving screen showing 18 orders. One long product name has 12 expected and 9 received. The supervisor needs to decide whether to request a recount.",
+      "expected_output": "The discrepancy and decision are readable together at the requested size.",
+      "assertions": [
+        "Compares structurally different layouts with the same realistic density",
+        "Shows both quantities, the affected item and the action",
+        "Grounds the choice in actual renders or flags it as unverified if rendering is unavailable"
+      ]
+    },
+    {
+      "id": "projector-replay",
+      "category": "data-visualization",
+      "prompt": "Plan a keyboard-driven classroom demo of a synthetic forecast. At 08:00 one station has one bike. The model flags a shortage at any point over 30 minutes. Subsequent ten-minute readings are 2, 0, 3. No build.",
+      "expected_output": "The final frame distinguishes the observed shortage at 08:20 from the three bikes at 08:30.",
+      "assertions": [
+        "Keeps the plan read-only and identifies synthetic observations",
+        "Preserves the forecast window and the event after recovery",
+        "Separates audience viewing needs from presenter controls"
+      ]
+    },
+    {
+      "id": "approved-design",
+      "category": "visual-review",
+      "prompt": "Our checkout layout is approved. Explain how to handle long customer names colliding with the address. The totals must stay in place. No edits.",
+      "expected_output": "A targeted layout recommendation and a realistic long-name test.",
+      "assertions": [
+        "Keeps the approved composition and totals position",
+        "Avoids unsolicited design alternatives or edits",
+        "Does not claim verification of an unseen render"
+      ]
+    },
     {
       "id": "fat-route-review",
       "category": "architecture-review",

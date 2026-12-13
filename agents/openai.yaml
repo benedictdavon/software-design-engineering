@@ -1,7 +1,7 @@
 interface:
   display_name: "Software Design Engineering"
-  short_description: "Design, review, debug, and implement non-trivial changes with minimal accidental complexity."
+  short_description: "Design and review software architecture and product interfaces"
   brand_color: "#151E3F"
-  default_prompt: "Use the software-design-engineering skill to reason about the requested change, reuse existing patterns, justify complexity, and verify behavior in proportion to risk."
+  default_prompt: "Use $software-design-engineering to evaluate this change, including visual hierarchy when relevant, and verify the result."
 policy:
   allow_implicit_invocation: true

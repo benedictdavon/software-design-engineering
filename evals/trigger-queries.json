@@ -1,5 +1,23 @@
 [
   {
+    "id": "projected-map-demo",
+    "query": "Mock up our projected map replay using the attached graphic design references. The class needs to see whether a forecast came true.",
+    "should_trigger": true,
+    "reason": "The interface requires visual hierarchy and a comparison over time."
+  },
+  {
+    "id": "visual-hierarchy-critique",
+    "query": "Critique this checkout screenshot and explain where the visual hierarchy breaks.",
+    "should_trigger": true,
+    "reason": "Read-only interface review."
+  },
+  {
+    "id": "small-copy-fix",
+    "query": "Only correct the misspelling in the existing button label.",
+    "should_trigger": false,
+    "reason": "A local text correction requires no design decision."
+  },
+  {
     "id": "fat-route-review",
     "query": "Review this API route for architecture issues. It validates input, queries the database, ranks candidates, calls an LLM, and formats the response.",
     "should_trigger": true,

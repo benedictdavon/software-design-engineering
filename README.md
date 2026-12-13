@@ -1,6 +1,6 @@
 # Software Design Engineering Skill
 
-An installable, evaluation-oriented Agent Skill for software architecture review, maintainability analysis, refactoring plans, test strategy, debugging discipline, and pragmatic implementation decisions.
+An installable Agent Skill for software architecture, product interface design, maintainability reviews, refactoring, testing and debugging.
 
 This repository is structured as a single-skill repo: the repository root contains `SKILL.md`, with optional `references/`, `scripts/`, `assets/`, `evals/`, and `agents/` metadata.
 
@@ -47,6 +47,7 @@ Copy or adapt [assets/AGENTS-snippet.md](assets/AGENTS-snippet.md) into applicab
 Use this skill when the coding agent should reason like a careful senior engineer instead of only generating code:
 
 - architecture or design planning
+- UI mockups, visual critique, interactive data presentations and redesigns
 - refactoring strategy
 - code review
 - debugging with root-cause analysis
@@ -56,7 +57,19 @@ Use this skill when the coding agent should reason like a careful senior enginee
 
 Do not use it for one-line fixes, formatting-only edits, pure writing tasks, or framework/API documentation lookup.
 
+## Visual design workflow
+
+The local 1.3.0 release candidate builds on v1.2.0. The install commands above follow the published repository. Use the local checkout for this candidate.
+
+For open design work, [visual design](references/visual-design.md) translates references into testable decisions and compares rendered layouts with the same realistic content. An approved design or a scoped fix keeps its existing direction. [Visual review](references/visual-review.md) checks what viewers actually see separately from tests and lint. [Data visualization](references/data-visualization.md) covers map density, comparison windows and presentation results.
+
+Plans and reviews stay read-only. Backend tasks and refactors that preserve the UI skip these references.
+
 ## Example prompts
+
+```txt
+Use $software-design-engineering to mock up a projected transit demo. Compare layouts with the same station data at 1280 × 720 and show how the audience can verify the prediction.
+```
 
 ```txt
 Use the software-design-engineering skill to review this pull request for maintainability risks.
@@ -114,6 +127,7 @@ software-design-engineering/
 |-- evals/
 |   |-- README.md
 |   |-- trigger-queries.json
+|   |-- visual-workflow.md
 |   `-- evals.json
 |-- examples/
 |   `-- anonymized-domain-boundaries.md
@@ -121,11 +135,14 @@ software-design-engineering/
 |   |-- anti-patterns.md
 |   |-- boundaries.md
 |   |-- code-review-rubric.md
+|   |-- data-visualization.md
 |   |-- debugging-protocol.md
 |   |-- final-reporting.md
 |   |-- deep-design-heuristics.md
 |   |-- refactoring-protocol.md
-|   `-- testing-strategy.md
+|   |-- testing-strategy.md
+|   |-- visual-design.md
+|   `-- visual-review.md
 `-- scripts/
     |-- generate_engineering_review_template.py
     `-- validate_skill.py
@@ -156,7 +173,7 @@ python3 scripts/validate_skill.py
 
 The validator checks required files, frontmatter, line-count budgets, reference size, and accidental inclusion of removed project/book-specific phrases.
 
-This repository validates the skill package and its prompt fixtures. The included evals are structured scenarios, not evidence of improved model performance or production usage; real output comparisons remain future work. See [the development evaluation plan](evals/README.md).
+The validator checks package structure and fixture integrity. Assess actual model behavior separately with the [development evaluation plan](evals/README.md) and [visual workflow cases](evals/visual-workflow.md).
 
 ## Safety
 

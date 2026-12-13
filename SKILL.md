@@ -1,9 +1,9 @@
 ---
 name: software-design-engineering
-description: Use for non-trivial software design, implementation, code and architecture review, refactoring, root-cause debugging, and test strategy where complexity, maintainability, or engineering tradeoffs matter. Do not use for obvious local fixes, formatting, prose, or framework/API documentation lookup.
+description: Use for non-trivial software design, implementation, code review, architecture review, refactoring, root-cause debugging and test strategy. Also use for product UI design, mockups, redesigns and visual critiques of interfaces, interactive visualizations and demo websites. Do not use for obvious local fixes, formatting, prose or framework/API documentation lookup.
 license: Apache-2.0
 metadata:
-  version: "1.2.0"
+  version: "1.3.0-rc.1"
   author: "benedictdavon"
 ---
 
@@ -33,6 +33,17 @@ Deliver correct, maintainable software with minimal accidental complexity. Simpl
 - Compare options explicitly when the right approach is not evident and the choice has real tradeoffs or is costly to reverse; otherwise decide and move on. Consider likely changes grounded in requirements or history, not imagined requirements.
 - Test observable behavior through stable contracts. Select unit, integration, contract, or end-to-end checks according to actual risk.
 
+## Visual design decisions
+
+Apply this section only when the task involves visual judgment. Skip it for engineering-only work, including behavior-preserving UI refactors.
+
+- **Open design or redesign.** Use [visual design](references/visual-design.md) to translate the brief and references into an intended reading order. Before building out the interface, compare at least two structurally different rendered layouts with the same realistic content and target viewport. Respect requests for one direction. For a plan, describe alternatives and tests without building them.
+- **Approved designs and scoped refinements.** Preserve the specified composition and design system. Verify the affected states without reopening unrelated choices.
+- **Evidence and demos.** Use [data visualization](references/data-visualization.md) for density, geographic context and change over time. Distinguish operator from audience and make the conclusion legible in the final frame.
+- **Visual review.** Use [visual review](references/visual-review.md) for critiques, choosing a direction and checking the result. If every option hides the main task, reconsider the composition. Inspect the actual render separately from functional checks. When rendering is unavailable, report what remains unverified and keep visual recommendations provisional.
+
+Keep critiques and plans read-only. A mockup request authorizes the mockup, with product implementation and publication left to the user's scope. Use specialist tools only where needed.
+
 ## Workflow
 
 1. **Orient.** Identify the requested mode, outcome, relevant constraints, and risks. Read applicable repository guidance, inspect affected code and existing patterns, and identify a verification path. State assumptions when safe to proceed; ask only when a material decision cannot be resolved from available evidence.
@@ -49,7 +60,7 @@ Load only what the decision needs. Do not load all references by default.
 | Architecture, abstraction, interface or change amplification | [Deep design heuristics](references/deep-design-heuristics.md) |
 | Ownership, data flow, validation or dependency direction | [Boundaries](references/boundaries.md) |
 | Suspected complexity, duplication, fallback or scope smell | [Anti-patterns](references/anti-patterns.md) |
-| Code or design review | [Code review rubric](references/code-review-rubric.md) |
+| Code or architecture review | [Code review rubric](references/code-review-rubric.md) |
 | Behavior-preserving restructuring | [Refactoring protocol](references/refactoring-protocol.md) |
 | Root-cause investigation | [Debugging protocol](references/debugging-protocol.md) |
 | Verification strategy or test maintenance | [Testing strategy](references/testing-strategy.md) |

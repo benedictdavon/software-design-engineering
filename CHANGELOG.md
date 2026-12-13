@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0-rc.1 — local candidate
+
+- Integrated visual design, rendered critique and data presentation guidance into the v1.2.0 workflow. The existing engineering guardrails and optional defaults remain unchanged.
+- Added distinct handling for exploratory mockups, approved layouts, reviews and plans. Engineering-only tasks skip the visual guides.
+- Added visual routing and behavior fixtures, including a synthetic projector replay and an engineering control.
+
 ## 1.2.0 - 2026-11-30
 
 Minimal sufficient engineering and scope discipline.

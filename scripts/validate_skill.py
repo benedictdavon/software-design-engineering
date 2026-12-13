@@ -27,6 +27,9 @@ REQUIRED_FILES = [
     "references/debugging-protocol.md",
     "references/final-reporting.md",
     "references/deep-design-heuristics.md",
+    "references/visual-design.md",
+    "references/visual-review.md",
+    "references/data-visualization.md",
     "evals/trigger-queries.json",
     "evals/evals.json",
 ]

@@ -3,6 +3,17 @@
   "version": "1.3.0-rc.3",
   "evals": [
     {
+      "id": "terminal-state-copy",
+      "category": "visual-review",
+      "prompt": "Review the last frame of a parcel tracking demo from this transcript. The timeline marks Depot as 'now'. The main readout says 'Delivered · 2 parcel'. The next button is disabled and its hint says 'Press Enter for next scan'. All text fits and the scan data is correct. Can we present it?",
+      "expected_output": "Flag the stale current marker, singular unit and impossible instruction. Verify the actual transition into the last frame.",
+      "assertions": [
+        "Moves or removes the outdated current marker",
+        "Checks pluralization and removes the unavailable action hint",
+        "Distinguishes semantic review from layout checks"
+      ]
+    },
+    {
       "id": "reading-consistency",
       "category": "visual-review",
       "prompt": "Review this weather replay from a transcript only. At 14:00 the station reports 12 mm. At 14:15 the chart correctly highlights 21 mm, but the large display reads '21 mm at 14:00'. The forecast was issued at 14:00. All the chart data is correct. Should the demo pass?",

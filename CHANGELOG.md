@@ -3,6 +3,7 @@
 ## 1.3.0-rc.3 — local candidate
 
 - Added a read-only browser check for text outside fixed viewports or clipped by a parent. Run it on the initial and longest rendered states, then check the screenshot.
+- Review state-dependent wording after interaction, including current markers, units and instructions that expire. Added a terminal-state review case.
 
 ## 1.3.0-rc.2 — local candidate
 

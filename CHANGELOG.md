@@ -2,6 +2,8 @@
 
 ## 1.3.0-rc.3 — local candidate
 
+- Shorten the entry point and matching engineering defaults. Call out runtime policy replacement, false values, rollback and behavioral tests. Preserve UI guidance and the reference index in separate files.
+
 - Added a read-only browser check for text outside fixed viewports or clipped by a parent. Run it on the initial and longest rendered states, then check the screenshot.
 - Review state-dependent wording after interaction, including current markers, units and instructions that expire. Added a terminal-state review case.
 

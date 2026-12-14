@@ -24,6 +24,8 @@ Current split:
 | File | Purpose |
 |---|---|
 | `SKILL.md` | Activation scope, core workflow, final output expectations. |
+| `references/engineering.md` | Engineering decisions and routing to specialized references. |
+| `references/ui-decisions.md` | Guidance for mockups, approved designs, data presentations and rendered reviews. |
 | `references/boundaries.md` | Layer ownership and data-flow decisions. |
 | `references/anti-patterns.md` | Common design smells and direct fixes. |
 | `references/code-review-rubric.md` | Detailed review checklist and severity scale. |

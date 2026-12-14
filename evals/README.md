@@ -1,6 +1,6 @@
 # Evals
 
-The 1.3.0 candidate extends the v1.2.0 fixtures. See [visual workflow](visual-workflow.md) for the independent design cases and scope controls. Preserve the previous fixtures when comparing versions. Check rendered results separately from delivery, behavior and architecture.
+Version 1.3.0 extends the v1.2.0 fixtures. See [visual workflow](visual-workflow.md) for the independent design cases and scope controls. Preserve the previous fixtures when comparing versions. Check rendered results separately from delivery, behavior and architecture.
 
 These are prompt and rubric fixtures, not executable benchmark repositories or evidence of improved agent performance. `trigger-queries.json` describes expected routing; `evals.json` describes behavior and review criteria.
 

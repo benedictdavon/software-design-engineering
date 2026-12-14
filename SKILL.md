@@ -3,7 +3,7 @@ name: software-design-engineering
 description: Software design, review, debugging, refactors, tests and UI. Do not use for trivial edits.
 license: Apache-2.0
 metadata:
-  version: "1.3.0-rc.3"
+  version: "1.3.0"
   author: "benedictdavon"
 ---
 

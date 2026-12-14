@@ -59,7 +59,7 @@ Do not use it for one-line fixes, formatting-only edits, pure writing tasks, or 
 
 ## Visual design workflow
 
-The local 1.3.0 release candidate builds on v1.2.0. The install commands above follow the published repository. Use the local checkout for this candidate.
+Version 1.3.0 adds a [visual workflow](references/ui-decisions.md) for mockups, redesigns and critiques. For engineering work, follow the [design decisions guide](references/engineering.md) to find the relevant reference.
 
 For open design work, [visual design](references/visual-design.md) compares layouts for each screen using representative content. Keep the task prominent in working tools and preserve approved compositions. [Visual review](references/visual-review.md) checks the longest result at the requested size, including content hidden by clipping. For [interactive data](references/data-visualization.md), check the displayed value, unit, timestamp and status together at each important step.
 

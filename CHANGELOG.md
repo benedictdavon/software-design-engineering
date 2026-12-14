@@ -1,21 +1,17 @@
 # Changelog
 
-## 1.3.0-rc.3 — local candidate
+## 1.3.0 — 2026-12-14
 
-- Shorten the entry point and matching engineering defaults. Trace runtime replacement, boundary cases, ties, false values and rollback. Check public behavior before and after. Preserve UI guidance and the reference index in separate files.
-
+- Shortened the entry point and matching engineering defaults. Added checks for runtime replacement, boundary cases, ties, false values and rollback.
+- Moved the engineering reference index and visual workflow into separate guides for selective loading.
 - Added a read-only browser check for text outside fixed viewports or clipped by a parent. Run it on the initial and longest rendered states, then check the screenshot.
 - Review state-dependent wording after interaction, including current markers, units and instructions that expire. Added a terminal-state review case.
-
-## 1.3.0-rc.2 — local candidate
 
 - Keep changing values, timestamps, units and status tied to the selected observation. Verify the displayed combinations through the interaction and inspect the longest result for clipping.
 - Prioritize the working task over promotional headings and evaluate each independent screen on its own brief.
 - Added evaluation cases for contradictory readings, fixed-viewport reveals and competing headlines.
 
-## 1.3.0-rc.1 — local candidate
-
-- Integrated visual design, rendered critique and data presentation guidance into the v1.2.0 workflow. The existing engineering guardrails and optional defaults remain unchanged.
+- Integrated visual design, rendered critique and data presentation guidance into the engineering workflow.
 - Added distinct handling for exploratory mockups, approved layouts, reviews and plans. Engineering-only tasks skip the visual guides.
 - Added visual routing and behavior fixtures, including a synthetic projector replay and an engineering control.
 
